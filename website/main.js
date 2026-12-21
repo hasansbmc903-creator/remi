@@ -20,17 +20,32 @@
   $('#year').textContent = new Date().getFullYear();
 
   // ---- download links, and put the visitor's own system first ----
+  // Ask GitHub for the newest published release. Until there is one, the buttons say "coming soon"
+  // instead of leading to an error page.
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  $$('[data-dl]').forEach((a) => {
-    const url = LINKS[a.dataset.dl];
-    if (url) a.href = url;
-    else a.addEventListener('click', (e) => {
-      if (a.closest('#download')) {
-        e.preventDefault();
-        flash(a);
-      }
-    });
-  });
+  let ready = false;
+  $$('[data-dl]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (ready) return;
+      e.preventDefault();
+      if (a.closest('#download')) flash(a);
+      else document.getElementById('download').scrollIntoView({ behavior: 'smooth' });
+    })
+  );
+  if (REPO) {
+    fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel || !rel.assets) return;
+        const find = (re) => (rel.assets.find((x) => re.test(x.name)) || {}).browser_download_url;
+        const urls = { win: find(/\.exe$/i) || LINKS.win, mac: find(/\.dmg$/i) || LINKS.mac };
+        $$('[data-dl]').forEach((a) => urls[a.dataset.dl] && (a.href = urls[a.dataset.dl]));
+        const v = String(rel.tag_name || '').replace(/^v/, '');
+        if (v) $$('[data-version]').forEach((el) => (el.textContent = v));
+        ready = true;
+      })
+      .catch(() => {});
+  }
   $$('[data-releases]').forEach((a) => (LINKS.releases ? (a.href = LINKS.releases) : a.removeAttribute('href')));
   $$('[data-repo]').forEach((a) => (LINKS.repo ? (a.href = LINKS.repo) : (a.hidden = true)));
   if (STORE_URL) {
