@@ -1,0 +1,94 @@
+{
+  "name": "remi",
+  "productName": "Remi",
+  "version": "1.0.0",
+  "description": "Remi - a cute pixel pet that reminds you of prayers and anything else",
+  "main": "src/main.js",
+  "author": "Remi",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron scripts/make-icon.js",
+    "dist": "electron-builder --win nsis --publish never",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "site": "node scripts/build-site.js",
+    "dist:mac": "electron-builder --mac dmg zip --universal --publish never"
+  },
+  "build": {
+    "appId": "com.remi.app",
+    "productName": "Remi",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/icon.png",
+      "artifactName": "Remi-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Remi",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/uninstaller.nsh"
+    },
+    "copyright": "Copyright © 2026 Remi",
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "src/assets/icon.png",
+      "artifactName": "Remi.${ext}",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "minimumSystemVersion": "11.0"
+    },
+    "dmg": {
+      "title": "Remi",
+      "artifactName": "Remi.${ext}",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 190
+        },
+        {
+          "x": 400,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "hasansbmc903-creator",
+        "repo": "remi",
+        "releaseType": "draft"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@fontsource-variable/anek-bangla": "^5.3.1",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

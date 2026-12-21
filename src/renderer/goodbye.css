@@ -1,0 +1,21 @@
+/* Goodbye screen: same bubble and pet as the reminder popup, with a soft blue "sad" glow. */
+body { --glow: #5ac8fa; }
+.bubble-body { padding-bottom: 14px; }
+.title { text-align: left; }
+.hint svg.i { opacity: .8; }
+
+/* the sad pet droops a little and sways slowly */
+.stage.sad .pet-holder:not(.enter) { animation: sway 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(2px); } }
+
+/* leaving: the pet waves and walks off to the side */
+.pet-holder.walk { animation: walk-off 1.3s .35s cubic-bezier(.5, 0, .8, .4) forwards; }
+@keyframes walk-off {
+  0% { transform: none; }
+  20% { transform: translateX(-6px) translateY(-6px); }
+  40% { transform: translateX(40px); }
+  60% { transform: translateX(90px) translateY(-6px); }
+  100% { transform: translateX(340px); opacity: 0; }
+}
+.stage.bye .bubble { transition: opacity .4s 1s, transform .5s 1s; opacity: 0; transform: scale(.92); }
+.stage.bye .ground { transition: opacity .3s .4s; opacity: 0; }

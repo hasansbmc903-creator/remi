@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Remi</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="pets.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <div class="brand-pet" id="brandPet"></div>
+        <div>
+          <div class="brand-name">Remi</div>
+          <div class="brand-sub">Your tiny reminder buddy</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="nav-indicator" id="navInd"></div>
+        <button data-tab="home" class="active"><span data-i="home"></span>Home</button>
+        <button data-tab="times"><span data-i="isha"></span>Prayers</button>
+        <button data-tab="reminders"><span data-i="bell"></span>Reminders</button>
+        <button data-tab="pets"><span data-i="paw"></span>Pets</button>
+        <button data-tab="settings"><span data-i="sliders"></span>Settings</button>
+        <button data-tab="stats"><span data-i="chart"></span>Stats</button>
+        <button data-tab="support"><span data-i="heart"></span>Support</button>
+      </nav>
+      <div class="side-foot" id="sideFoot"></div>
+    </aside>
+
+    <main class="content">
+      <div class="topbar drag"></div>
+      <!-- HOME -->
+      <section class="tab active" id="tab-home">
+        <header class="page-head">
+          <h1 id="greet">Assalamu Alaikum</h1>
+          <div class="sub" id="dateLine"></div>
+        </header>
+
+        <div class="card hero">
+          <div class="hero-left">
+            <div class="hero-pet" id="heroPet"></div>
+            <div>
+              <div class="bubble" id="petSay"></div>
+              <div class="caption" id="petLabel"></div>
+            </div>
+          </div>
+          <div class="hero-right" id="nextBox">
+            <div class="eyebrow" id="nextLabel">Next prayer</div>
+            <div class="next-row"><span id="nextTile"></span><span class="next-name" id="nextName"></span></div>
+            <div class="next-time" id="nextTime"></div>
+            <div class="next-count" id="nextCount"></div>
+          </div>
+        </div>
+
+        <div id="prayerHome">
+        <div class="section-head"><span>Today's prayers</span><span class="count" id="todayCount"></span></div>
+        <div class="group" id="todayList"></div>
+        <div class="footnote" id="todayNote">Forgot to mark one? Click a status to cycle: Prayed, Missed, Blank.</div>
+        </div>
+        <div id="customHome">
+          <div class="section-head"><span>Today's reminders</span><span class="count" id="customCount"></span></div>
+          <div class="group" id="customTodayList"></div>
+        </div>
+
+        <div class="section-head"><span>Progress</span></div>
+        <div class="tiles3">
+          <div class="card stat"><span class="stat-ico" data-i="flame"></span><div class="stat-num" id="sStreak"></div><div class="stat-lbl">Day streak</div></div>
+          <div class="card stat"><span class="stat-ico" data-i="star"></span><div class="stat-num" id="sBest"></div><div class="stat-lbl">Best streak</div></div>
+          <div class="card stat"><span class="stat-ico" data-i="check"></span><div class="stat-num" id="sPct"></div><div class="stat-lbl">On time, last 30 days</div></div>
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-gray" id="homeTest">Test reminder</button>
+        </div>
+      </section>
+
+      <!-- TIMES -->
+      <section class="tab" id="tab-times">
+        <header class="page-head">
+          <h1>Prayers</h1>
+          <div class="sub">Set the times for your area or your mosque</div>
+        </header>
+        <div class="group">
+          <div class="row">
+            <span class="tile" style="background:#34c759" data-i="isha"></span>
+            <div class="row-text"><div class="row-title">Prayer reminders</div><div class="row-sub">Turn off to get only your own reminders</div></div>
+            <label class="switch"><input type="checkbox" id="prayersOn"><span></span></label>
+          </div>
+        </div>
+        <div id="prayerSettings">
+        <div class="card welcome" id="welcome" hidden>
+          <div class="welcome-pet" id="welcomePet"></div>
+          <div>
+            <div class="welcome-title">Welcome</div>
+            <div class="welcome-text">Start by setting each prayer time below. Your pet will show up right on time.</div>
+          </div>
+        </div>
+        <div class="section-head"><span>Start times</span></div>
+        <div class="group" id="timesList"></div>
+        <div class="section-head"><span>Other</span></div>
+        <div class="group">
+          <div class="row">
+            <span id="sunriseTile"></span>
+            <div class="row-text"><div class="row-title">Sunrise</div><div class="row-sub">Fajr time ends here</div></div>
+            <input type="time" class="time-in" id="sunrise">
+          </div>
+          <div class="row">
+            <span id="jummahTile"></span>
+            <div class="row-text"><div class="row-title">Jummah</div><div class="row-sub">On Fridays, instead of Zuhr</div></div>
+            <input type="time" class="time-in" id="jummahTime">
+            <label class="switch"><input type="checkbox" id="jummahOn"><span></span></label>
+          </div>
+        </div>
+        <div class="errors" id="timeErrors" hidden></div>
+        <div class="footnote">Each prayer lasts until the next one starts. Until you press "Prayed", your pet keeps reminding you.</div>
+        </div>
+      </section>
+
+      <!-- CUSTOM REMINDERS -->
+      <section class="tab" id="tab-reminders">
+        <header class="page-head page-head-row">
+          <div>
+            <h1>Reminders</h1>
+            <div class="sub">Water, eye breaks, medicine, a short walk — anything you want</div>
+          </div>
+          <button class="btn btn-blue add-btn" id="addRem"><span data-i="plus"></span>New reminder</button>
+        </header>
+
+        <div class="section-head"><span>Your reminders</span><span class="count" id="remCount"></span></div>
+        <div class="card pause-card" id="pauseCard"></div>
+        <div class="group" id="remList"></div>
+        <div class="footnote">Click a reminder to edit it. Pausing only silences these reminders; prayer reminders still come.</div>
+      </section>
+
+      <!-- PETS -->
+      <section class="tab" id="tab-pets">
+        <header class="page-head">
+          <h1>Pets</h1>
+          <div class="sub">Pick who calls you on time</div>
+        </header>
+        <div class="pet-grid" id="petGrid"></div>
+        <div class="section-head"><span>Name and mood</span></div>
+        <div class="card pet-preview">
+          <div class="pp-pet" id="ppPet"></div>
+          <div class="pp-side">
+            <label class="field">
+              <span>Name</span>
+              <input type="text" id="petName" maxlength="24" placeholder="Give a name">
+            </label>
+            <div class="field"><span>Preview mood</span></div>
+            <div class="segmented" id="moods"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="tab" id="tab-settings">
+        <header class="page-head">
+          <h1>Settings</h1>
+        </header>
+        <div class="section-head"><span>Reminders</span></div>
+        <div class="group">
+          <div class="row">
+            <span class="tile" style="background:#ff3b30" data-i="bolt"></span>
+            <div class="row-text"><div class="row-title">Strict mode (prayers)</div><div class="row-sub">The pet stays and the rest of the screen waits until you press "Prayed". In an emergency, hold Esc for 3 seconds to snooze.</div></div>
+            <label class="switch"><input type="checkbox" id="strictOn"><span></span></label>
+          </div>
+          <div class="row">
+            <span class="tile" style="background:#ff9500" data-i="bell"></span>
+            <div class="row-text"><div class="row-title">Snooze</div><div class="row-sub">How long "Snooze" waits before coming back</div></div>
+            <div class="stepper" data-k="snoozeMin" data-min="1" data-max="60" data-unit="min"></div>
+          </div>
+          <div class="row" id="maxSnoozeRow">
+            <span class="tile" style="background:#af52de" data-i="repeat"></span>
+            <div class="row-text"><div class="row-title">Snooze limit</div><div class="row-sub">After this only "Prayed" is left. 0 means no limit</div></div>
+            <div class="stepper" data-k="maxSnooze" data-min="0" data-max="20" data-unit="times"></div>
+          </div>
+          <div class="row">
+            <span class="tile" style="background:#007aff" data-i="eye"></span>
+            <div class="row-text"><div class="row-title">Heads-up</div><div class="row-sub">A small notification this long before each prayer. 0 turns it off</div></div>
+            <div class="stepper" data-k="preMin" data-min="0" data-max="60" data-unit="min"></div>
+          </div>
+        </div>
+
+        <div class="section-head"><span>General</span></div>
+        <div class="group">
+          <div class="row">
+            <span class="tile" style="background:#5856d6" data-i="moon"></span>
+            <div class="row-text"><div class="row-title">Appearance</div><div class="row-sub">Applies to the app, popups and notifications</div></div>
+            <div class="segmented" id="themeSeg"></div>
+          </div>
+          <div class="row">
+            <span class="tile" style="background:#8e8e93" data-i="power"></span>
+            <div class="row-text"><div class="row-title">Start with Windows</div><div class="row-sub" id="autoNote">Runs quietly in the system tray</div></div>
+            <label class="switch"><input type="checkbox" id="autoOn"><span></span></label>
+          </div>
+          <div class="row">
+            <span class="tile" style="background:#ff2d55" data-i="speaker"></span>
+            <div class="row-text"><div class="row-title">Sound</div><div class="row-sub">A soft chime when your pet shows up</div></div>
+            <button class="btn btn-gray btn-small" id="soundTry">Play</button>
+            <label class="switch"><input type="checkbox" id="soundOn"><span></span></label>
+          </div>
+        </div>
+
+        <div class="section-head"><span>Ramadan</span></div>
+        <div class="group">
+          <div class="row">
+            <span class="tile" style="background:#5856d6" data-i="moon"></span>
+            <div class="row-text"><div class="row-title">Ramadan mode</div><div class="row-sub">Reminds you before Sehri ends and at Iftar</div></div>
+            <label class="switch"><input type="checkbox" id="ramOn"><span></span></label>
+          </div>
+          <div class="row ram">
+            <div class="row-text indent"><div class="row-title">Sehri ends</div></div>
+            <input type="time" class="time-in" id="sehri">
+          </div>
+          <div class="row ram">
+            <div class="row-text indent"><div class="row-title">Remind before</div></div>
+            <div class="stepper" data-k="sehriBefore" data-min="0" data-max="180" data-step="5" data-unit="min"></div>
+          </div>
+          <div class="row ram">
+            <div class="row-text indent"><div class="row-title">Iftar time</div></div>
+            <input type="time" class="time-in" id="iftar">
+          </div>
+        </div>
+        <div class="errors" id="setErrors" hidden></div>
+
+        <div class="section-head"><span>Test</span></div>
+        <div class="group">
+          <button class="row action" id="testAlert"><span class="row-title">Show a full reminder</span></button>
+          <button class="row action" id="testPeek"><span class="row-title">Show a heads-up notification</span></button>
+        </div>
+      </section>
+
+      <!-- SUPPORT -->
+      <section class="tab" id="tab-support">
+        <header class="page-head">
+          <h1>Support</h1>
+          <div class="sub">Help keep Remi free for everyone</div>
+        </header>
+        <div class="card support-hero">
+          <div class="support-pet" id="supportPet"></div>
+          <div class="support-text">
+            <div class="support-title">Enjoying Remi?</div>
+            <p>Remi is completely free, with no ads, and none of your data leaves your computer. A small tip helps bring new pets, new features and a better Remi.</p>
+            <button class="btn btn-support" id="supportBtn"><span data-i="heart"></span>Support on Support Kori<span data-i="external"></span></button>
+            <div class="support-note">Opens supportkori.com in your browser, where you can support safely.</div>
+          </div>
+        </div>
+        <div class="section-head"><span>About</span></div>
+        <div class="group">
+          <div class="row">
+            <span class="tile" style="background:#0a84ff" data-i="info"></span>
+            <div class="row-text"><div class="row-title">Version</div><div class="row-sub">Remi — your tiny reminder buddy</div></div>
+            <span class="meta" id="appVersion"></span>
+          </div>
+          <div class="row" id="updRow" hidden>
+            <span class="tile" style="background:#5e5ce6" data-i="repeat"></span>
+            <div class="row-text"><div class="row-title">Updates</div><div class="row-sub" id="updSub"></div></div>
+            <button class="btn btn-small" id="updBtn"></button>
+          </div>
+          <div class="row">
+            <span class="tile" style="background:#34c759" data-i="shield"></span>
+            <div class="row-text"><div class="row-title">Privacy</div><div class="row-sub">Your settings and history stay on this computer. Remi only goes online to check for updates and never sends your data.</div></div>
+          </div>
+          <button class="row action" id="openData"><span class="tile" style="background:#8e8e93" data-i="folder"></span><span class="row-title">Open data folder</span></button>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="tab" id="tab-stats">
+        <header class="page-head">
+          <h1>Stats</h1>
+          <div class="sub">Your prayers over the last 30 days</div>
+        </header>
+        <div class="tiles4">
+          <div class="card stat"><span class="stat-ico" data-i="flame"></span><div class="stat-num" id="tStreak"></div><div class="stat-lbl">Current streak</div></div>
+          <div class="card stat"><span class="stat-ico" data-i="star"></span><div class="stat-num" id="tBest"></div><div class="stat-lbl">Best streak</div></div>
+          <div class="card stat"><span class="stat-ico" data-i="check"></span><div class="stat-num" id="tPrayed"></div><div class="stat-lbl">Prayed</div></div>
+          <div class="card stat"><span class="stat-ico" data-i="xmark"></span><div class="stat-num" id="tMissed"></div><div class="stat-lbl">Missed</div></div>
+        </div>
+        <div class="card heat-card">
+          <div class="heat-head">
+            <div class="row-title">Daily history</div>
+            <div class="legend"><span><i class="dot prayed"></i>Prayed</span><span><i class="dot missed"></i>Missed</span><span><i class="dot"></i>Unknown</span></div>
+          </div>
+          <div class="heat" id="heat"></div>
+        </div>
+        <div class="footnote">Your streak grows by one day when every active prayer that day is marked "Prayed".</div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <!-- New / edit reminder sheet -->
+  <div class="sheet-back" id="sheetBack" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="edHead">
+      <header class="sheet-head">
+        <h2 id="edHead">New reminder</h2>
+        <button class="sheet-x" id="edClose" aria-label="Close"><span data-i="xmark"></span></button>
+      </header>
+      <div class="sheet-body" id="sheetBody">
+        <div id="tplWrap">
+          <div class="section-head"><span>Start from a template</span></div>
+          <div class="tpl-grid" id="tplGrid"></div>
+          <div class="section-head"><span>Or make your own</span></div>
+        </div>
+        <div class="group editor" id="editor">
+          <div class="row">
+            <span id="edTile"></span>
+            <div class="row-text"><input type="text" class="title-in" id="edTitle" maxlength="60" placeholder="What should Remi remind you? e.g. Drink water"></div>
+          </div>
+          <div class="row">
+            <div class="row-text"><div class="row-title">Icon</div></div>
+            <div class="icon-pick" id="edIcons"></div>
+          </div>
+          <div class="row">
+            <div class="row-text"><div class="row-title">Repeat</div></div>
+            <div class="segmented" id="edKind"></div>
+          </div>
+          <div class="row" data-show="time">
+            <div class="row-text"><div class="row-title">Time</div></div>
+            <input type="time" id="edTime">
+          </div>
+          <div class="row" data-show="interval">
+            <div class="row-text"><div class="row-title">Every</div></div>
+            <div class="stepper" id="edEvery"></div>
+          </div>
+          <div class="row" data-show="interval">
+            <div class="row-text"><div class="row-title">Active hours</div><div class="row-sub">It stays quiet outside these hours</div></div>
+            <input type="time" id="edFrom"><span class="dash">to</span><input type="time" id="edTo">
+          </div>
+          <div class="row">
+            <div class="row-text"><div class="row-title">Days</div><div class="days" id="edDays"></div></div>
+          </div>
+          <div class="row">
+            <div class="row-text"><div class="row-title">Style</div><div class="row-sub" id="edStyleSub"></div></div>
+            <div class="segmented" id="edStyle"></div>
+          </div>
+          <div class="row" data-show="popup">
+            <div class="row-text"><div class="row-title">Break timer</div><div class="row-sub">For example, counts 20 seconds for an eye break</div></div>
+            <div class="stepper" id="edTimer"></div>
+          </div>
+        </div>
+      </div>
+      <footer class="sheet-foot">
+        <button class="del" id="edDelete" hidden>Delete</button>
+        <span class="grow"></span>
+        <button class="btn btn-gray" id="edCancel">Cancel</button>
+        <button class="btn btn-blue" id="edSave">Add</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="pets.js"></script>
+  <script src="sfx.js"></script>
+  <script src="timepicker.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+/* bangla-font:start */
+/* Bangla text uses a bundled font (SIL Open Font License, see assets/fonts); Latin text stays Segoe UI. */
+@font-face { font-family: "Remi Bangla"; font-style: normal; font-weight: 100 900; font-display: block; src: url("../assets/fonts/anek-bangla-bengali-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1; }
+/* bangla-font:end */
+:root {
+  --bg: #f4f4f7;
+  --card: #ffffff;
+  --text: #1d1d1f;
+  --text2: #6e6e73;
+  --text3: #a1a1a6;
+  --sep: rgba(60, 60, 67, .1);
+  --fill: rgba(120, 120, 128, .1);
+  --fill2: rgba(120, 120, 128, .06);
+  --blue: #1d1d1f; /* app accent: monochrome ink */
+  --blue2: #48484a;
+  --green: #30d158;
+  --green-d: #22b14c;
+  --red: #ff453a;
+  --orange: #ff9f0a;
+  --radius: 20px;
+  /* one button shape everywhere: rounded rectangle, smaller radius on small buttons */
+  --r-btn: 12px;
+  /* surfaces (light) */
+  --raised: #ffffff;
+  --raised-a: rgba(255, 255, 255, .85);
+  --glass: rgba(255, 255, 255, .5);
+  --glass2: rgba(255, 255, 255, .6);
+  --pop-bg: rgba(255, 255, 255, .9);
+  --text-nav: #3a3a3c;
+  --logo-bg: linear-gradient(180deg, #fff, #f3f0ff);
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #fbfaff 55%, #f4f1ff 100%);
+  --hero-bg2: linear-gradient(135deg, #ffffff 0%, #f7f7f9 100%);
+  --warm-bg: linear-gradient(135deg, #fff 0%, #fff8ee 100%);
+  --ink-grad: linear-gradient(180deg, #3a3a3c, #1c1c1e);
+  --ink-fg: #ffffff;
+  --on-accent: #ffffff;
+  --tile-bg: #f0f0f3;
+  --tile-fg: #1d1d1f;
+  --tile-line: rgba(0, 0, 0, .06);
+  --mesh1: rgba(140, 120, 255, .16);
+  --mesh2: rgba(255, 170, 120, .14);
+  --mesh3: rgba(90, 200, 250, .06);
+  --r-btn-sm: 9px;
+  --shadow: 0 0 0 .5px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -6px rgba(40, 40, 80, .08);
+  --shadow-hi: 0 0 0 .5px rgba(0, 0, 0, .06), 0 2px 4px rgba(0, 0, 0, .04), 0 18px 40px -10px rgba(40, 40, 80, .18);
+  /* Damped springs (generated): a bouncy one for presses/pops, a smooth one for movement. */
+  --spring: linear(0.000, 0.061, 0.216, 0.420, 0.638, 0.840, 1.006, 1.127, 1.201, 1.232, 1.227, 1.197, 1.152, 1.102, 1.053, 1.011, 0.979, 0.958, 0.947, 0.946, 0.951, 0.961, 0.972, 0.984, 0.994, 1.003, 1.008, 1.012, 1.013, 1.012, 1.010, 1.007, 1.005, 1.002, 1.000);
+  /* a calm spring for things that travel far (sidebar highlight): only ~1.5% overshoot */
+  --spring-gentle: linear(0.000, 0.042, 0.143, 0.270, 0.403, 0.531, 0.644, 0.740, 0.818, 0.879, 0.926, 0.959, 0.983, 0.998, 1.008, 1.013, 1.015, 1.015, 1.014, 1.012, 1.010, 1.008, 1.006, 1.005, 1.003, 1.002, 1.001, 1.001, 1.000, 1.000, 1.000, 1.000, 1.000);
+  --spring-soft: linear(0.000, 0.060, 0.199, 0.369, 0.538, 0.689, 0.812, 0.905, 0.970, 1.012, 1.035, 1.045, 1.046, 1.041, 1.034, 1.026, 1.018, 1.012, 1.007, 1.003, 1.001, 0.999, 0.998, 0.998, 1.000);
+}
+
+/* Dark mode: the same black-and-white idea, turned around. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0e11;
+  --card: #1c1c1f;
+  --text: #f5f5f7;
+  --text2: #a1a1a6;
+  --text3: #6e6e73;
+  --sep: rgba(255, 255, 255, .09);
+  --fill: rgba(120, 120, 128, .24);
+  --fill2: rgba(120, 120, 128, .14);
+  --blue: #f5f5f7;
+  --blue2: #c7c7cc;
+  --shadow: 0 0 0 .5px rgba(255, 255, 255, .07), 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -6px rgba(0, 0, 0, .5);
+  --shadow-hi: 0 0 0 .5px rgba(255, 255, 255, .1), 0 2px 4px rgba(0, 0, 0, .3), 0 18px 40px -10px rgba(0, 0, 0, .7);
+  --raised: #2c2c31;
+  --raised-a: rgba(58, 58, 62, .85);
+  --glass: rgba(28, 28, 32, .55);
+  --glass2: rgba(44, 44, 48, .6);
+  --pop-bg: rgba(36, 36, 40, .94);
+  --text-nav: #d1d1d6;
+  --logo-bg: linear-gradient(180deg, #2c2c31, #232328);
+  --hero-bg: linear-gradient(135deg, #1f1f23 0%, #1c1c21 55%, #1d1b27 100%);
+  --hero-bg2: linear-gradient(135deg, #1f1f23 0%, #1a1a1d 100%);
+  --warm-bg: linear-gradient(135deg, #1f1f23 0%, #24201b 100%);
+  --ink-grad: linear-gradient(180deg, #ffffff, #e3e3e8);
+  --ink-fg: #1c1c1e;
+  --on-accent: #1c1c1e;
+  --tile-bg: #2c2c31;
+  --tile-fg: #f5f5f7;
+  --tile-line: rgba(255, 255, 255, .08);
+  --mesh1: rgba(120, 100, 255, .12);
+  --mesh2: rgba(255, 150, 100, .07);
+  --mesh3: rgba(90, 200, 250, .04);
+}
+* { box-sizing: border-box; }
+/* hidden always wins over a component's own display rule */
+[hidden] { display: none !important; }
+html, body {
+  margin: 0;
+  font-family: "Segoe UI Variable Text", "Remi Bangla", "Segoe UI", "Nirmala UI", system-ui, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -.01em;
+}
+button, input { font: inherit; color: inherit; }
+svg.i { width: 20px; height: 20px; flex: none; }
+.tile {
+  /* one quiet icon style everywhere: line icon on a soft neutral tile, following the theme */
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; flex: none;
+  background: var(--tile-bg) !important; color: var(--tile-fg);
+  box-shadow: inset 0 0 0 .5px var(--tile-line);
+}
+.tile svg.i { width: 18px; height: 18px; stroke-width: 1.9; }
+.pet.pixel { image-rendering: pixelated; }
+
+/* Every pressable thing springs. */
+.press { transition: transform .55s var(--spring), box-shadow .3s ease, background-color .2s ease, filter .2s ease; }
+.press:hover { transform: translateY(-1px) scale(1.02); }
+.press:active { transform: scale(.94); transition-duration: .12s; transition-timing-function: ease-out; }
+
+@keyframes pop-in { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes bump { 0% { transform: scale(1); } 30% { transform: scale(1.14); } 100% { transform: scale(1); } }

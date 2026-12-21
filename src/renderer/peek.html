@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Remi</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="pets.css">
+  <link rel="stylesheet" href="peek.css">
+</head>
+<body>
+  <div id="wrap">
+    <div class="banner" id="banner">
+      <div class="pet-peek" id="pet"></div>
+      <div class="card">
+        <div class="txt">
+          <div class="head">
+            <span class="label" id="label"></span>
+            <span class="when">now</span>
+          </div>
+          <div class="t" id="title"></div>
+          <div class="m" id="msg"></div>
+        </div>
+        <button class="act" id="doneBtn" hidden></button>
+        <button class="close" id="closeBtn" aria-label="Close"></button>
+        <div class="life"><span id="life"></span></div>
+      </div>
+    </div>
+  </div>
+  <script src="common.js"></script>
+  <script src="pets.js"></script>
+  <script src="sfx.js"></script>
+  <script src="peek.js"></script>
+</body>
+</html>

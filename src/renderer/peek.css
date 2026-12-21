@@ -1,0 +1,98 @@
+/* Side notification: a small card in the corner, the pet peeking over its left edge. */
+html, body { height: 100%; background: transparent; overflow: hidden; user-select: none; cursor: default; }
+body { --accent: var(--blue); }
+
+.banner {
+  position: absolute; right: 12px; bottom: 14px; width: 368px;
+  animation: slide-in .7s var(--spring) both;
+}
+.leaving .banner { animation: slide-out .32s cubic-bezier(.5, 0, .75, 0) forwards; }
+
+.card {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 76px; padding: 13px 14px 14px 86px;
+  background: linear-gradient(180deg, #ffffff, #fafafc);
+  border-radius: 20px;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .1), 0 2px 6px rgba(0, 0, 0, .06), 0 16px 32px -10px rgba(0, 0, 0, .28);
+}
+
+/* a soft glow in the reminder's own colour behind the pet */
+.card::before {
+  content: ""; position: absolute; left: -30px; top: -40px; width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow, transparent) 20%, transparent), transparent);
+  pointer-events: none;
+}
+
+/* the pet stands on the card's left side and pokes its head above the top edge */
+.pet-peek {
+  position: absolute; z-index: 2; left: -2px; bottom: 2px; width: 94px; height: 94px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .12));
+  animation: pop-up .8s .18s var(--spring) both;
+  transform-origin: 50% 100%;
+}
+
+.txt { position: relative; flex: 1; min-width: 0; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.label { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: #6e6e73; min-width: 0; }
+.label .tile { width: 17px; height: 17px; border-radius: 5px; flex: none; }
+.label .tile svg.i { width: 11px; height: 11px; stroke-width: 2.1; }
+.label span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.when { font-size: 11px; color: #a1a1a6; flex: none; transition: opacity .2s; }
+.t { margin-top: 3px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; color: #1d1d1f; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m { margin-top: 1px; font-size: 12.5px; line-height: 1.4; color: #6e6e73; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.act {
+  position: relative; flex: none; border: 0; height: 32px; padding: 0 13px;
+  border-radius: var(--r-btn-sm); font: inherit; font-size: 12.5px; font-weight: 600; cursor: default;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: linear-gradient(180deg, #3a3a3c, #1c1c1e); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 4px 10px -5px rgba(0, 0, 0, .5);
+  transition: transform .5s var(--spring), filter .2s;
+  animation: pop-in .6s .35s var(--spring) both;
+}
+.act svg.i { width: 14px; height: 14px; stroke-width: 2.3; }
+.act:hover { transform: scale(1.05); filter: brightness(1.18); }
+.act:active { transform: scale(.92); transition-duration: .08s; }
+.act[hidden] { display: none; }
+
+/* close button shows on hover, in place of "এখন" */
+.close {
+  position: absolute; top: 9px; right: 9px; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 6px;
+  display: grid; place-items: center; background: rgba(118, 118, 128, .12); color: #6e6e73; cursor: default;
+  opacity: 0; transform: scale(.7); transition: opacity .2s, transform .4s var(--spring), background-color .2s;
+}
+.close svg.i { width: 11px; height: 11px; stroke-width: 2.4; }
+.close:hover { background: rgba(118, 118, 128, .2); color: #1d1d1f; }
+.banner:hover .close { opacity: 1; transform: none; }
+.banner:hover .when { opacity: 0; }
+.has-act .when { display: none; }
+
+/* thin bar at the bottom shows how long the card stays; it pauses while the mouse is on it */
+.life { position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: rgba(118, 118, 128, .08); }
+.life span {
+  display: block; height: 100%; width: 100%; transform-origin: 0 50%;
+  background: var(--accent);
+  animation: life linear forwards; animation-duration: var(--life, 15s);
+}
+.banner:hover .life span { animation-play-state: paused; }
+
+@keyframes slide-in { from { transform: translateX(420px); } to { transform: none; } }
+@keyframes slide-out { to { transform: translateX(420px); } }
+@keyframes pop-up { from { transform: translateY(30px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes life { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .banner, .pet-peek, .act { animation-duration: .01s !important; animation-delay: 0s !important; }
+}
+
+/* ---------- dark mode ---------- */
+[data-theme="dark"] .card { background: linear-gradient(180deg, #2a2a2e, #232327); box-shadow: 0 0 0 .5px rgba(255, 255, 255, .12), 0 2px 6px rgba(0, 0, 0, .3), 0 16px 32px -10px rgba(0, 0, 0, .6); }
+[data-theme="dark"] .label { color: #a1a1a6; }
+[data-theme="dark"] .t { color: #f5f5f7; }
+[data-theme="dark"] .m { color: #a1a1a6; }
+[data-theme="dark"] .act { background: linear-gradient(180deg, #ffffff, #e3e3e8); color: #1c1c1e; box-shadow: inset 0 1px 0 #fff, 0 4px 10px -6px rgba(0, 0, 0, .6); }
+[data-theme="dark"] .act:hover { filter: brightness(.96); }
+[data-theme="dark"] .close { background: rgba(118, 118, 128, .3); color: #d1d1d6; }
+[data-theme="dark"] .close:hover { color: #fff; }
+[data-theme="dark"] .life { background: rgba(255, 255, 255, .06); }

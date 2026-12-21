@@ -1,0 +1,137 @@
+/* The reminder: no backdrop. The pet stands on the screen and talks through one clean speech bubble. */
+html, body { height: 100%; overflow: hidden; user-select: none; cursor: default; }
+/* Almost invisible, but in strict mode it still catches clicks so the rest of the screen waits. */
+body { background: rgba(0, 0, 0, .01); --accent: var(--blue); }
+body.compact { background: transparent; }
+
+.stage {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+
+/* ---------- speech bubble ---------- */
+.bubble {
+  position: relative; width: 372px;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, .22)) drop-shadow(0 2px 6px rgba(0, 0, 0, .12));
+  animation: bubble-in .8s .45s var(--spring) both;
+  transform-origin: 50% 100%;
+}
+.bubble.bump { animation: bump .6s var(--spring); }
+.bubble-body {
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
+  border-radius: 26px; padding: 18px 20px 16px;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .1);
+}
+/* a soft glow in the reminder's own colour across the top edge */
+.bubble-body::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 90px; pointer-events: none;
+  background: radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--glow, transparent) 18%, transparent), transparent 70%);
+}
+[data-theme="dark"] .bubble-body::before { background: radial-gradient(120% 100% at 0% 0%, color-mix(in srgb, var(--glow, transparent) 24%, transparent), transparent 70%); }
+.tail { position: absolute; left: calc(50% - 20px); bottom: -17px; width: 40px; height: 18px; display: block; }
+.tail path { fill: #fbfbfd; }
+
+.head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.head-name { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #3a3a3c; }
+.head-name .tile { width: 24px; height: 24px; border-radius: 7px; }
+.head-name .tile svg.i { width: 15px; height: 15px; }
+.head-time { font-size: 12.5px; font-weight: 500; color: #8e8e93; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.title { position: relative; margin: 12px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -.015em; line-height: 1.35; color: #1d1d1f; }
+.msg { position: relative; margin: 3px 0 0; font-size: 14.5px; line-height: 1.5; color: #6e6e73; }
+
+/* actions fold away smoothly after the reminder is done */
+.fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s var(--spring-soft), opacity .25s; }
+.fold-in { min-height: 0; overflow: hidden; }
+.stage.done .fold, .stage.timing .fold { grid-template-rows: 0fr; opacity: 0; pointer-events: none; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 16px; }
+.btn {
+  border: 0; border-radius: var(--r-btn); height: 44px; padding: 0 14px;
+  font: inherit; font-size: 14.5px; font-weight: 600; letter-spacing: -.005em; cursor: default;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+  transition: transform .5s var(--spring), background-color .2s, box-shadow .25s, filter .2s;
+  animation: pop-in .6s var(--spring) both;
+}
+.btn:hover { transform: translateY(-1px) scale(1.02); }
+.btn:active { transform: scale(.95); transition-duration: .08s; }
+.btn:disabled { opacity: .55; }
+.btn:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, white); outline-offset: 2px; }
+.btn-primary {
+  grid-column: 1 / -1; height: 48px; font-size: 15.5px;
+  background: linear-gradient(180deg, #2c2c2e, #1c1c1e); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 4px 10px -6px rgba(0, 0, 0, .45);
+}
+.btn-primary:hover { filter: brightness(1.18); }
+.btn-primary svg.i { width: 18px; height: 18px; stroke-width: 2.2; }
+.btn-soft { background: rgba(118, 118, 128, .1); color: #1d1d1f; }
+.btn-soft:hover { background: rgba(118, 118, 128, .16); }
+.btn-soft small { font-size: 12px; font-weight: 500; color: #8e8e93; }
+.btn-soft.only { grid-column: 1 / -1; }
+.actions .btn { animation-delay: .85s; }
+.actions .btn:nth-child(2) { animation-delay: .92s; }
+.actions .btn:nth-child(3) { animation-delay: .99s; }
+
+.hint {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 12px; font-size: 12px; color: #8e8e93; text-align: center;
+}
+.hint svg.i { width: 13px; height: 13px; flex: none; }
+.hint:empty { display: none; }
+
+/* ---------- pet ---------- */
+.pet-zone { position: relative; margin-top: 4px; display: grid; justify-items: center; }
+.pet-holder { position: relative; z-index: 1; width: 210px; height: 210px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .14)); }
+body.compact .pet-holder { width: 184px; height: 184px; }
+.ground {
+  width: 120px; height: 16px; margin-top: -18px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .28), transparent);
+  animation: fade .6s .6s both;
+}
+.pet-holder.enter { animation: jump-in 1s var(--spring-soft) both; }
+.pet-holder.leave { animation: leave .4s ease-in forwards; }
+.stage.leaving .bubble { animation: bubble-out .25s ease-in forwards; }
+.stage.leaving .ground { opacity: 0; transition: opacity .2s; }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: 55%; left: 50%; width: 7px; height: 11px; border-radius: 2px; animation: burst 1.6s cubic-bezier(.15, .7, .3, 1) forwards; }
+
+/* ---------- break timer ---------- */
+.timer { position: relative; width: 96px; height: 96px; margin: 14px auto 4px; animation: pop-in .6s var(--spring) both; }
+.timer[hidden] { display: none; }
+.timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.timer circle { fill: none; stroke-width: 3.4; }
+.tr-bg { stroke: rgba(120, 120, 128, .14); }
+.tr-fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .12s linear; }
+.timer.finished .tr-fg { stroke: var(--green); }
+.timer span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 28px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: #1d1d1f; }
+
+@keyframes jump-in { from { transform: translateY(100vh) scale(.7); } to { transform: none; } }
+@keyframes leave { to { transform: translateY(100vh) scale(.8); } }
+@keyframes bubble-in { from { opacity: 0; transform: scale(.5) translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes bubble-out { to { opacity: 0; transform: scale(.7) translateY(20px); } }
+@keyframes bump { from { transform: scale(.94); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes burst {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble, .pet-holder.enter, .btn, .ground { animation-duration: .01s !important; animation-delay: 0s !important; }
+}
+
+/* ---------- dark mode ---------- */
+[data-theme="dark"] .bubble { filter: drop-shadow(0 22px 34px rgba(0, 0, 0, .5)) drop-shadow(0 2px 6px rgba(0, 0, 0, .35)); }
+[data-theme="dark"] .bubble-body { background: linear-gradient(180deg, #2a2a2e 0%, #232327 100%); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .12); }
+[data-theme="dark"] .tail path { fill: #232327; }
+[data-theme="dark"] .head-name { color: #d1d1d6; }
+[data-theme="dark"] .head-time, [data-theme="dark"] .hint { color: #8e8e93; }
+[data-theme="dark"] .title, [data-theme="dark"] .timer span { color: #f5f5f7; }
+[data-theme="dark"] .msg { color: #a1a1a6; }
+[data-theme="dark"] .btn-primary { background: linear-gradient(180deg, #ffffff, #e3e3e8); color: #1c1c1e; box-shadow: inset 0 1px 0 #fff, 0 4px 10px -6px rgba(0, 0, 0, .6); }
+[data-theme="dark"] .btn-primary:hover { filter: brightness(.96); }
+[data-theme="dark"] .btn-soft { background: rgba(118, 118, 128, .26); color: #f5f5f7; }
+[data-theme="dark"] .btn-soft:hover { background: rgba(118, 118, 128, .36); }
+[data-theme="dark"] .tr-bg { stroke: rgba(255, 255, 255, .12); }
