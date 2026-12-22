@@ -23,13 +23,17 @@
   // Ask GitHub for the newest published release. Until there is one, the buttons say "coming soon"
   // instead of leading to an error page.
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  let ready = false;
+  // Each system is ready on its own: a release may have the Windows file before the Mac one.
+  const ready = { win: false, mac: false };
   $$('[data-dl]').forEach((a) =>
     a.addEventListener('click', (e) => {
-      if (ready) return;
+      if (ready[a.dataset.dl]) return;
       e.preventDefault();
       if (a.closest('#download')) flash(a);
-      else document.getElementById('download').scrollIntoView({ behavior: 'smooth' });
+      else {
+        document.getElementById('download').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => flash($(`.dl-opt[data-dl="${a.dataset.dl}"]`)), 600);
+      }
     })
   );
   if (REPO) {
@@ -38,11 +42,15 @@
       .then((rel) => {
         if (!rel || !rel.assets) return;
         const find = (re) => (rel.assets.find((x) => re.test(x.name)) || {}).browser_download_url;
-        const urls = { win: find(/\.exe$/i) || LINKS.win, mac: find(/\.dmg$/i) || LINKS.mac };
-        $$('[data-dl]').forEach((a) => urls[a.dataset.dl] && (a.href = urls[a.dataset.dl]));
+        const urls = { win: find(/\.exe$/i), mac: find(/\.dmg$/i) };
+        $$('[data-dl]').forEach((a) => {
+          const url = urls[a.dataset.dl];
+          if (url) a.href = url;
+        });
+        ready.win = !!urls.win;
+        ready.mac = !!urls.mac;
         const v = String(rel.tag_name || '').replace(/^v/, '');
         if (v) $$('[data-version]').forEach((el) => (el.textContent = v));
-        ready = true;
       })
       .catch(() => {});
   }
