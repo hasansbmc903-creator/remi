@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/pets.css">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -258,7 +258,7 @@
       <div class="faq-list">
         <details><summary>Is Remi really free?</summary><p>Yes. Remi is free with no ads, no subscription and no account. If you’d like to help, you can leave a tip on <a href="https://www.supportkori.com/ferdushasan" target="_blank" rel="noopener">Support Kori</a>.</p></details>
         <details><summary>Windows says “Windows protected your PC”. Is it safe?</summary><p>Windows shows this for new apps that aren’t widely downloaded yet. Click <b>More info</b>, then <b>Run anyway</b>. Remi will also be on the Microsoft Store, where installing needs no extra step.</p></details>
-        <details><summary>My Mac says Remi can’t be opened.</summary><p>Remi isn’t from the Mac App Store yet, so macOS asks first. Open the <b>Applications</b> folder, right-click Remi and choose <b>Open</b>, then click <b>Open</b> again. If that doesn’t show, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. You only need to do this once.</p></details>
+        <details><summary>My Mac says Remi can’t be opened.</summary><p>Remi isn’t from the Mac App Store yet, so macOS asks once. Open Remi from <b>Applications</b>, and when macOS says it can’t verify it, click <b>Done</b>. Then go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. On macOS 14 or older you can also right-click Remi and choose <b>Open</b>. You only need to do this once.</p></details>
         <details><summary>Does it work for things other than prayers?</summary><p>Yes. Add reminders for water, eye breaks, medicine, a short walk or anything else, at a set time or every few minutes. You can even turn prayer reminders off.</p></details>
         <details><summary>Does Remi need the internet?</summary><p>No. Everything works offline. Remi only goes online to check whether a new version is out.</p></details>
         <details><summary>Where is my data kept?</summary><p>Only on your computer. Remi doesn’t collect, send or sell anything. See the <a href="privacy.html">privacy policy</a>.</p></details>
@@ -292,6 +292,87 @@
     <button class="live-x" type="button" id="liveX" aria-label="Close">×</button>
   </aside>
 
+  <!-- after a download click: a happy pet, and on Mac the install steps -->
+  <div class="dlm" id="dlm" hidden>
+    <div class="dlm-card" role="dialog" aria-modal="true" aria-labelledby="dlmH">
+      <button class="dlm-x" type="button" id="dlmX" aria-label="Close">×</button>
+      <div class="dlm-top">
+        <div class="dlm-pet" id="dlmPet" data-pet="cat" data-pet-chosen data-mood="celebrate"></div>
+        <h2 id="dlmH">Yay! Mishu is coming home!</h2>
+        <p class="dlm-sub" id="dlmSub">Your download has started.</p>
+      </div>
+
+      <!-- Windows -->
+      <div class="dlm-body" id="dlmWin" hidden>
+        <ol class="win-steps">
+          <li><span class="n px">1</span><div><b>Open Remi-Setup.exe</b><p>It’s in your Downloads folder.</p></div></li>
+          <li><span class="n px">2</span><div><b>See a blue “Windows protected your PC” box?</b><p>That’s normal for new apps. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+            <div class="smart" aria-hidden="true">
+              <p class="smart-h">Windows protected your PC</p>
+              <p class="smart-t">Microsoft Defender SmartScreen prevented an unrecognised app from starting.</p>
+              <span class="smart-more">More info</span>
+              <div class="smart-foot"><span class="smart-run">Run anyway</span><span class="smart-no">Don’t run</span></div>
+            </div></div></li>
+          <li><span class="n px">3</span><div><b>That’s it</b><p>Remi opens and moves into your tray. Your pet will say hello.</p></div></li>
+        </ol>
+        <button class="btn btn-ink dlm-done" type="button" data-dlm-close>Got it</button>
+      </div>
+
+      <!-- Mac -->
+      <div class="dlm-body" id="dlmMac" hidden>
+        <div class="mac-track" id="macTrack">
+          <section class="mac-step" aria-label="Step 1 of 3">
+            <div class="mock mock-dmg" aria-hidden="true">
+              <div class="mock-bar"><i></i><i></i><i></i><span>Remi</span></div>
+              <div class="dmg-row">
+                <div class="dmg-app"><span class="dmg-icon" data-pet="cat" data-pet-chosen data-mood="normal"></span>Remi</div>
+                <svg class="dmg-arrow" viewBox="0 0 80 24"><path d="M4 12h64M60 5l9 7-9 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/></svg>
+                <div class="dmg-app"><svg class="dmg-folder" viewBox="0 0 64 52"><path d="M4 10a5 5 0 0 1 5-5h15l6 6h25a5 5 0 0 1 5 5v27a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="#4aa8f0"/><path d="M4 18h56v25a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="#6cc0ff"/><path d="M24 26h16l-3 4v8h-10v-8z" fill="#fff" opacity=".85"/></svg>Applications</div>
+                <span class="dmg-fly" data-pet="cat" data-pet-chosen data-mood="happy"></span>
+              </div>
+            </div>
+            <p class="step-k px">Step 1 of 3</p>
+            <h3>Drag Remi into Applications</h3>
+            <p>Open <b>Remi.dmg</b> from your Downloads. In the window that opens, drag Remi onto the Applications folder.</p>
+          </section>
+          <section class="mac-step" aria-label="Step 2 of 3">
+            <div class="mock mock-alert" aria-hidden="true">
+              <span class="alert-icon" data-pet="cat" data-pet-chosen data-mood="normal"></span>
+              <b>“Remi” Not Opened</b>
+              <p>Apple could not verify “Remi” is free of malware that may harm your Mac or compromise your privacy.</p>
+              <div class="alert-btns"><span class="hl">Done</span><span>Move to Trash</span></div>
+            </div>
+            <p class="step-k px">Step 2 of 3</p>
+            <h3>Open Remi once, then click Done</h3>
+            <p>macOS checks new apps from outside the App Store. Remi isn’t on the App Store yet, so the first time it shows this. Click <b>Done</b>, not Move to Trash.</p>
+          </section>
+          <section class="mac-step" aria-label="Step 3 of 3">
+            <div class="mock mock-settings" aria-hidden="true">
+              <div class="set-side"><span>Wi-Fi</span><span>Bluetooth</span><span>Notifications</span><span class="on">Privacy &amp; Security</span><span>Desktop &amp; Dock</span></div>
+              <div class="set-main">
+                <b>Security</b>
+                <p>“Remi” was blocked to protect your Mac.</p>
+                <span class="hl">Open Anyway</span>
+              </div>
+            </div>
+            <p class="step-k px">Step 3 of 3</p>
+            <h3>Click “Open Anyway”</h3>
+            <p>Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. Confirm, and Remi opens. You only do this once.</p>
+            <p class="step-tip">On macOS 14 or older you can simply right-click Remi in Applications and choose <b>Open</b>.</p>
+          </section>
+        </div>
+        <div class="mac-nav">
+          <button class="btn btn-line btn-sm" type="button" id="macBack">Back</button>
+          <div class="dots" id="macDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+          <button class="btn btn-ink btn-sm" type="button" id="macNext">Next</button>
+        </div>
+      </div>
+
+      <div class="confetti" id="dlmConfetti" aria-hidden="true"></div>
+      <p class="dlm-again">Download didn’t start? <a id="dlmAgain" data-dl="win" data-quiet>Try again</a></p>
+    </div>
+  </div>
+
   <!-- leaving already? -->
   <div class="bye" id="bye" hidden>
     <div class="bye-card" role="dialog" aria-modal="true" aria-labelledby="bye-h">
@@ -307,6 +388,6 @@
 
   <script src="vendor/pets.js"></script>
   <script src="vendor/sfx.js"></script>
-  <script src="main.js?v=10"></script>
+  <script src="main.js?v=11"></script>
 </body>
 </html>

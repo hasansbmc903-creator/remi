@@ -38,7 +38,10 @@
   }
   $$('[data-dl]').forEach((a) => {
     a.href = LINKS[a.dataset.dl];
-    a.addEventListener('click', () => downloaded());
+    a.addEventListener('click', () => {
+      if (a.hasAttribute('data-quiet')) return;
+      downloaded(a.dataset.dl);
+    });
   });
   $$('[data-releases]').forEach((a) => (a.href = LINKS.releases));
   $$('[data-repo]').forEach((a) => (a.href = LINKS.repo));
@@ -584,12 +587,91 @@
     Sfx.hello();
     setTimeout(() => draw(dlPet, 'wave'), 1500);
   });
-  function downloaded() {
+  function downloaded(os) {
     store.sset('remi-dl', '1');
     draw(dlPet, 'celebrate');
     dlSay.textContent = 'Yay! See you on your desktop.';
     $('#bye').hidden = true;
+    if (live.classList.contains('in')) hideLive();
+    openDlm(os === 'mac' ? 'mac' : 'win');
   }
+
+  // ---- after a download click: a happy pet, and on Mac the install steps ----
+  const dlm = $('#dlm');
+  const dlmPet = $('#dlmPet');
+  const track = $('#macTrack');
+  const steps = $$('.mac-step', track);
+  let dlmFocus = null;
+  let step = 0;
+  function openDlm(os) {
+    dlmFocus = document.activeElement;
+    dlm.classList.toggle('mac', os === 'mac');
+    $('#dlmWin').hidden = os === 'mac';
+    $('#dlmMac').hidden = os !== 'mac';
+    const again = $('#dlmAgain');
+    again.dataset.dl = os;
+    again.href = LINKS[os];
+    $('#dlmH').textContent = os === 'mac' ? `${chosen.name} is on the way!` : `Yay! ${chosen.name} is coming home!`;
+    $('#dlmSub').textContent = os === 'mac' ? 'Your download has started. Here’s how to open Remi the first time.' : 'Your download has started.';
+    dlm.hidden = false;
+    draw(dlmPet, 'celebrate');
+    setTimeout(() => draw(dlmPet, os === 'mac' ? 'happy' : 'wave'), 1800);
+    Sfx.yay();
+    if (os === 'mac') goStep(0, true);
+    requestAnimationFrame(() => {
+      const r = dlmPet.getBoundingClientRect();
+      confetti($('#dlmConfetti'), r.left + r.width / 2, r.top + r.height / 2, 70);
+    });
+    $('#dlmX').focus();
+  }
+  function closeDlm() {
+    dlm.hidden = true;
+    dlmFocus?.focus?.();
+  }
+  function goStep(n, instant) {
+    step = Math.max(0, Math.min(steps.length - 1, n));
+    track.scrollTo({ left: steps[step].offsetLeft - track.offsetLeft, behavior: instant || reduced ? 'auto' : 'smooth' });
+    paintSteps();
+  }
+  function paintSteps() {
+    $$('#macDots i').forEach((d, i) => d.classList.toggle('on', i === step));
+    $('#macBack').disabled = step === 0;
+    $('#macNext').textContent = step === steps.length - 1 ? 'Got it' : 'Next';
+  }
+  $('#macNext').addEventListener('click', () => (step === steps.length - 1 ? closeDlm() : goStep(step + 1)));
+  $('#macBack').addEventListener('click', () => goStep(step - 1));
+  // swiping the steps on a touch screen keeps the dots in step
+  let swipeT;
+  track.addEventListener('scroll', () => {
+    clearTimeout(swipeT);
+    swipeT = setTimeout(() => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== step) {
+        step = i;
+        paintSteps();
+      }
+    }, 80);
+  }, { passive: true });
+  $('#dlmX').addEventListener('click', closeDlm);
+  $$('[data-dlm-close]').forEach((b) => b.addEventListener('click', closeDlm));
+  dlm.addEventListener('click', (e) => {
+    if (e.target === dlm) closeDlm();
+  });
+  addEventListener('keydown', (e) => {
+    if (dlm.hidden) return;
+    if (e.key === 'Escape') closeDlm();
+    if (!$('#dlmMac').hidden && e.key === 'ArrowRight') goStep(step + 1);
+    if (!$('#dlmMac').hidden && e.key === 'ArrowLeft') goStep(step - 1);
+    if (e.key === 'Tab') {
+      // keep focus inside the dialog
+      const f = $$('button:not([disabled]), a[href]', dlm).filter((el) => el.offsetParent);
+      if (!f.length) return;
+      const first = f[0];
+      const last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 
   // ---- a real reminder, for the visitor, after a while on the page ----
   const live = $('#live');
