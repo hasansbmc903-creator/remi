@@ -91,4 +91,10 @@ Answer **No** to everything (no violence, no user chat, no purchases, no locatio
 
 Paste this into "Notes for certification" (Submission options):
 
-> Remi runs in the system tray. Open it from the Start menu to see the dashboard. Use Settings → Test → "Show a full reminder" to see the pet popup without waiting for a prayer time. No account or internet connection is needed.
+> Remi runs in the system tray. Open it from the Start menu to see the dashboard. Use Settings → Test → "Show a full reminder" to see the pet popup without waiting for a prayer time. No account or internet connection is needed. The Support page has an optional "Support on Support Kori" button that opens supportkori.com in the browser for voluntary tips; nothing is sold inside the app.
+
+## Restricted capability: runFullTrust
+
+Partner Center asks why the app needs `runFullTrust`. Paste this into **Submission options → Restricted capabilities**:
+
+> Remi is a desktop app (built with Electron) packaged as MSIX through the Desktop Bridge. runFullTrust is required for any desktop app of this kind to run. Remi uses it to show its reminder windows and tray icon; it does not install drivers, services or other software.
