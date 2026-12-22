@@ -11,7 +11,24 @@ permissions:
   contents: write
 
 jobs:
+  # Make the one draft release first, so the Windows and Mac builds both upload into it
+  # (when both start at once, each would otherwise create a draft of its own).
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create the draft release if it isn't there yet
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists"
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --title "${TAG#v}" --notes "Remi ${TAG#v}"
+          fi
+
   build:
+    needs: release
     strategy:
       fail-fast: false
       matrix:
