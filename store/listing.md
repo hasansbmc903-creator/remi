@@ -4,9 +4,7 @@ Copy each part into Partner Center (Store listings → English (United States)).
 
 ## Product name
 
-Remi
-
-If "Remi" is already taken, use: **Remi – Pixel Pet Reminder**
+**Remi - Pet Reminder** (reserved in Partner Center; plain "Remi" was taken)
 
 ## Short description (up to 200 characters)
 

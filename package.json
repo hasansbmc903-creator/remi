@@ -84,11 +84,11 @@
       }
     ],
     "appx": {
-      "identityName": "FILL_FROM_PARTNER_CENTER",
-      "publisher": "CN=FILL_FROM_PARTNER_CENTER",
-      "publisherDisplayName": "FILL_FROM_PARTNER_CENTER",
+      "identityName": "FerdusHasan.Remi-PetReminder",
+      "publisher": "CN=0AF6A152-50F0-49EF-AB03-95866595E63B",
+      "publisherDisplayName": "Ferdus Hasan",
       "applicationId": "Remi",
-      "displayName": "Remi",
+      "displayName": "Remi - Pet Reminder",
       "backgroundColor": "transparent",
       "showNameOnTiles": false,
       "addAutoLaunchExtension": true,
