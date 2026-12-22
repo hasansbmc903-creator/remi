@@ -87,7 +87,9 @@
     const el = $('.pc-pet', card);
     const moods = ['wave', 'happy', 'celebrate'];
     let i = 0;
-    card.addEventListener('mouseenter', () => drawPet(el, moods[i++ % moods.length]));
+    const hi = () => drawPet(el, moods[i++ % moods.length]);
+    card.addEventListener('mouseenter', hi);
+    card.addEventListener('click', hi);
     card.addEventListener('mouseleave', () => drawPet(el, 'normal'));
   });
 
@@ -125,8 +127,6 @@
   const bubble = $('#demoBubble');
   const petEl = $('#demoPet');
   const toast = $('#demoToast');
-  const now = new Date();
-  $('#demoTime').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   const bump = () => {
     bubble.classList.remove('bump');
     void bubble.offsetWidth;
@@ -138,7 +138,7 @@
   };
   function reset() {
     bubble.classList.remove('done');
-    say('আসরের সময় হয়ে গেছে', 'ওঠো এখন, চলো নামাজ পড়ে আসি।');
+    say("It's time for Asr", 'Take a short break and pray.');
     drawPet(petEl, 'wave');
     petEl.classList.remove('jump');
     void petEl.offsetWidth;
@@ -147,7 +147,7 @@
   }
   $('#demoPrayed').addEventListener('click', () => {
     bubble.classList.add('done');
-    say('মাশাআল্লাহ!', 'আল্লাহ কবুল করুন।');
+    say('MashaAllah!', 'May Allah accept it.');
     drawPet(petEl, 'celebrate');
     bump();
     Sfx.yay();
@@ -156,7 +156,7 @@
   });
   $('#demoSnooze').addEventListener('click', () => {
     bubble.classList.add('done');
-    say('ঠিক আছে!', '৫ মিনিট পরে আবার আসবো।');
+    say('Okay!', "I'll be back in 5 minutes.");
     drawPet(petEl, 'happy');
     bump();
     setTimeout(reset, 3000);
@@ -225,7 +225,6 @@
       paintSeg();
     })
   );
-  if (window.matchMedia('(prefers-color-scheme: dark)').matches) $('[data-shot="dark"]', seg).click();
   requestAnimationFrame(paintSeg);
   window.addEventListener('resize', paintSeg);
 })();
