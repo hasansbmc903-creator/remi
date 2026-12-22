@@ -1,7 +1,7 @@
 {
   "name": "remi",
   "productName": "Remi",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Remi - a cute pixel pet that reminds you of prayers and anything else",
   "main": "src/main.js",
   "author": "Remi",

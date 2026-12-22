@@ -28,14 +28,14 @@ npm test
 
 ## Release
 
-Push a version tag and GitHub Actions builds both apps and uploads them to a **draft** release:
+Push a version tag and GitHub Actions builds both apps, uploads them to one release and publishes it when both builds have worked:
 
 ```bash
-npm version patch          # e.g. 1.0.0 -> 1.0.1, makes the tag
+npm version patch          # e.g. 1.0.1 -> 1.0.2, makes the commit and tag
 git push --follow-tags
 ```
 
-Open the draft on GitHub, check it, then press **Publish**. The installed apps pick up the update on their own, and the website's download buttons always point to the latest published release.
+If a build fails, the release stays a draft and nothing is published. The installed apps pick up new versions on their own, and the website's download buttons always point to the latest published release.
 
 ## Website
 
