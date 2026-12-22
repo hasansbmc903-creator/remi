@@ -5,3 +5,7 @@ dist/
 .firebase/
 .DS_Store
 Thumbs.db
+store/trailer/frames/
+store/trailer/stills/
+store/trailer/music.wav
+store/trailer/Remi-trailer.mp4
