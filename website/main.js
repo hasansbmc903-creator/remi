@@ -2,11 +2,11 @@
 (function () {
   // ---- settings: fill these in once, everything else follows ----
   const REPO = 'hasansbmc903-creator/remi'; // GitHub "owner/name" where releases are published
-  const VERSION = '1.0.0'; // shown until GitHub says which version is newest
+  const VERSION = '1.0.1'; // shown until GitHub says which version is newest
   const STORE_URL = ''; // Microsoft Store link, once the app is listed
   // Which installers the newest published release has. Releases now publish only when both
   // builds worked, so this stays true for both from 1.0.1 on.
-  const READY = { win: true, mac: false };
+  const READY = { win: true, mac: true };
 
   const latest = REPO ? `https://github.com/${REPO}/releases/latest/download/` : '';
   const LINKS = {
