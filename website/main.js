@@ -2,8 +2,11 @@
 (function () {
   // ---- settings: fill these in once, everything else follows ----
   const REPO = 'hasansbmc903-creator/remi'; // GitHub "owner/name" where releases are published
-  const VERSION = '1.0.1';
+  const VERSION = '1.0.0'; // shown until GitHub says which version is newest
   const STORE_URL = ''; // Microsoft Store link, once the app is listed
+  // Which installers the newest published release has. Releases now publish only when both
+  // builds worked, so this stays true for both from 1.0.1 on.
+  const READY = { win: true, mac: false };
 
   const latest = REPO ? `https://github.com/${REPO}/releases/latest/download/` : '';
   const LINKS = {
@@ -20,36 +23,31 @@
   $('#year').textContent = new Date().getFullYear();
 
   // ---- download links, and put the visitor's own system first ----
-  // Ask GitHub for the newest published release. Until there is one, the buttons say "coming soon"
-  // instead of leading to an error page.
+  // The buttons use GitHub's fixed "latest release" links, which always lead to the newest file.
+  // They don't wait on GitHub's API: that allows only 60 lookups an hour per internet connection,
+  // and many people in one place often share one connection.
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  // Each system is ready on its own: a release may have the Windows file before the Mac one.
-  const ready = { win: false, mac: false };
-  $$('[data-dl]').forEach((a) =>
+  $$('[data-dl]').forEach((a) => {
+    const os = a.dataset.dl;
+    if (READY[os] && LINKS[os]) {
+      a.href = LINKS[os];
+      return;
+    }
     a.addEventListener('click', (e) => {
-      if (ready[a.dataset.dl]) return;
       e.preventDefault();
       if (a.closest('#download')) flash(a);
       else {
         document.getElementById('download').scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => flash($(`.dl-opt[data-dl="${a.dataset.dl}"]`)), 600);
+        setTimeout(() => flash($(`.dl-opt[data-dl="${os}"]`)), 600);
       }
-    })
-  );
+    });
+  });
+  // The version number is a nice extra: if GitHub doesn't answer, the page simply keeps VERSION.
   if (REPO) {
-    fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+    fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
       .then((r) => (r.ok ? r.json() : null))
       .then((rel) => {
-        if (!rel || !rel.assets) return;
-        const find = (re) => (rel.assets.find((x) => re.test(x.name)) || {}).browser_download_url;
-        const urls = { win: find(/\.exe$/i), mac: find(/\.dmg$/i) };
-        $$('[data-dl]').forEach((a) => {
-          const url = urls[a.dataset.dl];
-          if (url) a.href = url;
-        });
-        ready.win = !!urls.win;
-        ready.mac = !!urls.mac;
-        const v = String(rel.tag_name || '').replace(/^v/, '');
+        const v = rel && String(rel.tag_name || '').replace(/^v/, '');
         if (v) $$('[data-version]').forEach((el) => (el.textContent = v));
       })
       .catch(() => {});
