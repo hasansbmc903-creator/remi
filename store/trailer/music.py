@@ -1,4 +1,5 @@
-# Makes the trailer soundtrack: a cheerful marimba groove plus little sounds synced to the picture.
+# Makes the trailer soundtrack: little sounds synced to the picture (pops, clicks, chimes).
+# The marimba groove underneath is off (BACKGROUND_MUSIC = False): only sound effects are used.
 # Everything is synthesised here, so there are no licensing questions. Run: python music.py
 import numpy as np
 import wave
@@ -10,6 +11,7 @@ N = int(SR * LEN)
 mix = np.zeros((N, 2))
 rng = np.random.default_rng(3)
 
+BACKGROUND_MUSIC = False
 BPM = 120
 BEAT = 60 / BPM
 
@@ -94,7 +96,7 @@ chords = [C3, A3, F3, G3]
 bar = BEAT * 4
 t = 0.0
 step = 0
-while t < 19.2:
+while BACKGROUND_MUSIC and t < 19.2:
     full = 2.9 <= t < 17.2
     # marimba eighth notes, gentle at the start
     add(marimba(note_hz(melody[step % len(melody)]), 0.5, 0.17 if full else 0.11), t, pan=0.3 if step % 2 else -0.3)

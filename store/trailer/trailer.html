@@ -20,7 +20,7 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
 /* headline */
 #cap { position: absolute; left: 0; right: 0; top: 64px; text-align: center; font-weight: 700; font-size: 84px; letter-spacing: -.045em; line-height: 1.05; }
 #cap .w { display: inline-block; white-space: pre; }
-.grad { background: linear-gradient(100deg, #1d1d1f 10%, #7c6cff 50%, #ff8a5c 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad { color: #1d1d1f; }
 
 /* the desktop */
 #desk { position: absolute; left: 285px; top: 230px; width: 1350px; height: 790px; border-radius: 36px; background: #fff; overflow: hidden;
@@ -128,7 +128,7 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
 
 <div id="row"></div>
 <div id="seg"><div id="segThumb"></div><div id="segL">Light</div><div id="segD">Dark</div></div>
-<div id="shots"><img id="shotL" src="../../website/assets/app-light.webp"><img id="shotD" src="../../website/assets/app-dark.webp"></div>
+<div id="shots"><img id="shotL" src="app-light-en.webp"><img id="shotD" src="app-dark-en.webp"></div>
 
 <div id="end">
   <div id="endPet"></div>
@@ -240,8 +240,8 @@ function render(t) {
     $('bLabel').textContent = 'Asr';
     $('ring').style.display = 'none';
     const celebrate = t >= 5.55;
-    $('bTitle').textContent = celebrate ? 'মাশাআল্লাহ!' : 'আসরের সময় হয়ে গেছে';
-    $('bMsg').textContent = celebrate ? 'আল্লাহ কবুল করুন।' : 'ওঠো এখন, চলো নামাজ পড়ে আসি।';
+    $('bTitle').textContent = celebrate ? 'MashaAllah!' : "It's time for Asr";
+    $('bMsg').textContent = celebrate ? 'May Allah accept it.' : 'Take a short break and pray.';
     setHTML($('bPrimary'), icon('check') + 'Prayed');
     const press = t > 5.35 && t < 5.55 ? 0.94 : 1;
     $('bPrimary').style.transform = `scale(${press})`;
@@ -265,8 +265,8 @@ function render(t) {
     $('bActs').style.maxHeight = '0px';
     $('bActs').style.opacity = 0;
     const done = t >= 10.3;
-    $('bTitle').textContent = done ? 'শাবাশ!' : 'Look away';
-    $('bMsg').textContent = done ? 'দারুণ বিশ্রাম নিলে।' : 'শেষ হলে আমি জানাবো, শুধু বিশ্রাম নাও';
+    $('bTitle').textContent = done ? 'Well done!' : 'Look away';
+    $('bMsg').textContent = done ? 'Your eyes thank you.' : 'Rest your eyes. I will count for you.';
     const left = Math.max(0, Math.ceil(20 * (1 - prog(t, 9.0, 10.3))));
     $('ringNum').textContent = left;
     $('ringFg').style.strokeDashoffset = `${119.38 * prog(t, 9.0, 10.3)}`;

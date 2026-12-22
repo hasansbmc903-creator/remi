@@ -115,10 +115,7 @@ h1 {
   margin: 22px 0 0; font-family: var(--font-display); font-weight: 700;
   font-size: clamp(46px, 8vw, 92px); line-height: 1.02; letter-spacing: -.045em;
 }
-.grad {
-  background: linear-gradient(100deg, var(--text) 10%, #7c6cff 45%, #ff8a5c 85%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.grad { color: var(--text); }
 .lead { max-width: 620px; margin: 22px auto 0; font-size: clamp(17px, 2vw, 20.5px); line-height: 1.5; color: var(--text2); }
 .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
 .fine { margin: 16px 0 0; font-size: 13px; color: var(--text3); }
