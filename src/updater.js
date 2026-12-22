@@ -23,6 +23,8 @@ function init(opts) {
   const feed = path.join(process.resourcesPath || '', 'app-update.yml');
   // Dev-only: NP_UPDATE_TEST=<path to a dev-app-update.yml> tests checking and downloading.
   const devFeed = !app.isPackaged && process.env.NP_UPDATE_TEST;
+  // The Microsoft Store updates its own copy of Remi.
+  if (process.windowsStore) return;
   if (!devFeed && (!app.isPackaged || !fs.existsSync(feed))) return;
   try {
     updater = require('electron-updater').autoUpdater;

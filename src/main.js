@@ -43,7 +43,15 @@ app.setAppUserModelId('com.remi.app');
 
 const IS_MAC = process.platform === 'darwin';
 // Started by Windows at login (--hidden) or by macOS as a login item: stay in the tray.
-const startedHidden = () => process.argv.includes('--hidden') || (IS_MAC && app.getLoginItemSettings().wasOpenedAtLogin);
+// Microsoft Store build (MSIX). The Store handles updates, and Windows starts the app at login
+// through a startup task that can't pass --hidden.
+const IS_STORE = !!process.windowsStore;
+// Started at login (Windows --hidden, a Mac login item, or the Store's startup task): stay in the tray.
+// The Store's startup task gives no sign of itself, so treat "Windows only just started" as login.
+const startedHidden = () =>
+  process.argv.includes('--hidden') ||
+  (IS_MAC && app.getLoginItemSettings().wasOpenedAtLogin) ||
+  (IS_STORE && require('os').uptime() < 180);
 const R = (f) => path.join(__dirname, 'renderer', f);
 const ICON = path.join(__dirname, 'assets', 'icon.png');
 const debug = (...a) => {
@@ -574,7 +582,8 @@ async function quitApp() {
 }
 
 function applyAutostart() {
-  if (!app.isPackaged) return;
+  // Store build: the startup task is switched on or off in Windows Settings, not by the app.
+  if (!app.isPackaged || IS_STORE) return;
   if (IS_MAC) app.setLoginItemSettings({ openAtLogin: !!config.autostart, openAsHidden: true });
   else app.setLoginItemSettings({ openAtLogin: !!config.autostart, path: process.execPath, args: ['--hidden'] });
 }
@@ -623,6 +632,7 @@ function buildState() {
     active: ser(S.activeNow(config, now)),
     stats: S.stats(log, config, now),
     isPackaged: app.isPackaged,
+    isStore: IS_STORE,
     version: app.getVersion(),
     update: { enabled: updater.state.enabled, status: updater.state.status, version: updater.state.version, percent: updater.state.percent },
   };

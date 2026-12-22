@@ -687,6 +687,11 @@
     syncSteppers();
     syncSettingsState();
     if (!S.isPackaged) $('autoNote').textContent += ' (works in the installed app)';
+    if (S.isStore) {
+      // Store build: Windows keeps this switch in Settings → Apps → Startup
+      $('autoOn').closest('.switch').hidden = true;
+      $('autoNote').textContent = 'Turn this on or off in Windows Settings → Apps → Startup';
+    }
   }
   function syncSettingsState() {
     $('maxSnoozeRow').classList.toggle('off', !cfg.strict.enabled);
