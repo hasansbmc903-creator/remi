@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Remi — a tiny pet that reminds you</title>
-  <meta name="description" content="Remi is a cute pixel pet for Windows and Mac that pops up for prayer times, water breaks and anything else you don't want to forget. Free, private, no ads.">
-  <meta name="theme-color" content="#f4f4f7">
+  <title>Remi — never miss a prayer again</title>
+  <meta name="description" content="Remi is a tiny pixel pet for Windows and Mac that pops up the moment it's time: prayers, water, eye breaks, medicine. Free, private, no ads.">
+  <meta name="theme-color" content="#fbfaf7">
   <meta name="color-scheme" content="light only">
-  <meta property="og:title" content="Remi — a tiny pet that reminds you">
-  <meta property="og:description" content="A cute pixel pet that pops up for prayer times, water breaks and anything else. Free for Windows and Mac.">
+  <meta property="og:title" content="Remi — never miss a prayer again">
+  <meta property="og:description" content="A tiny pixel pet that pops up for prayer times, water breaks and anything else. Free for Windows and Mac.">
   <meta property="og:image" content="https://getremiapp.web.app/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,247 +18,295 @@
   <link rel="canonical" href="https://getremiapp.web.app/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/pets.css">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
-  <div class="mesh" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- NAV -->
-  <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="Remi home">
-      <span class="brand-pet" data-pet="cat" data-mood="normal"></span>
-      <span>Remi</span>
-    </a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#features">Features</a>
-      <a href="#pets">Pets</a>
+  <!-- ============ top bar ============ -->
+  <header class="bar" id="bar">
+    <a class="logo" href="#top" aria-label="Remi, back to top"><span class="logo-pet" data-pet="cat" data-pet-chosen data-mood="normal"></span>Remi</a>
+    <nav class="bar-links" aria-label="Sections">
+      <a href="#day">A day with Remi</a>
+      <a href="#adopt">Pets</a>
       <a href="#faq">FAQ</a>
-      <a href="#support">Support</a>
     </nav>
+    <span class="bar-clock px" id="barClock" aria-hidden="true">--:--</span>
     <a class="btn btn-ink btn-sm" href="#download">Download</a>
   </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="chip reveal"><span class="dot-live"></span>Free for Windows &amp; Mac</div>
-      <h1 class="reveal">A tiny pet that<br><span class="grad">reminds you.</span></h1>
-      <p class="lead reveal">Remi is a cute pixel companion that pops up for prayer times, water breaks and anything else you don't want to forget.</p>
-      <div class="cta reveal" id="heroCta">
-        <a class="btn btn-ink btn-lg" data-dl="win" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Download for Windows</a>
-        <a class="btn btn-soft btn-lg" data-dl="mac" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.8-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.4-.9-2.4-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Download for Mac</a>
+  <main id="main">
+    <!-- ============ 1. hero ============ -->
+    <section class="hero" id="top">
+      <div class="glow g1" aria-hidden="true"></div>
+      <div class="glow g2" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="chip px"><span class="dot"></span>Free for Windows &amp; Mac</p>
+        <h1 class="h-hero">Never miss <span class="swap" id="swap"><span class="swap-word">a prayer</span></span> again.</h1>
+        <p class="lead">Remi is a tiny pixel pet that lives on your computer. The moment it’s time, it pops up, waves, and waits for you.</p>
+        <div class="cta">
+          <a class="btn btn-ink btn-lg" data-dl="win"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Download for Windows</a>
+          <a class="btn btn-line btn-lg" data-dl="mac"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.8-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.4-.9-2.4-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Mac</a>
+        </div>
+        <p class="fine">Free forever · No ads · No account · v<span data-version>1.0.1</span></p>
+        <div class="phone-only send">
+          <p>Remi is a computer app. Send this page to your PC or Mac to install it.</p>
+          <button class="btn btn-line btn-sm" type="button" data-share>Send to my computer</button>
+        </div>
       </div>
-      <p class="fine reveal">Version <span data-version>1.0.0</span> · Free forever · No ads · No account</p>
-      <p class="phone-note reveal">Remi is a computer app. Open this page on your Windows PC or Mac to install it.</p>
 
-      <!-- live demo: a little desktop with the real popup -->
-      <div class="stage reveal" id="demo">
-        <div class="desk">
-          <div class="desk-bar"><i></i><i></i><i></i><span>Desktop</span></div>
-          <div class="desk-body">
-            <div class="bubble" id="demoBubble">
-              <div class="bubble-head"><span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9.5" r="3"/><path d="M9 3.5v1.3M3 9.5h1.3M4.8 5.3l.9.9M13.2 5.3l-.9.9"/><path d="M9.5 19.5h7.5a3.2 3.2 0 0 0 .2-6.4 4.3 4.3 0 0 0-8.1 1.3 2.6 2.6 0 0 0 .4 5.1z"/></svg></span><span>Asr</span><span class="time" id="demoTime">3:45 PM</span></div>
-              <div class="bubble-title" id="demoTitle">It's time for Asr</div>
-              <div class="bubble-msg" id="demoMsg">Take a short break and pray.</div>
-              <div class="bubble-actions" id="demoActions">
-                <button class="pbtn pbtn-ink" id="demoPrayed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>Prayed</button>
-                <button class="pbtn pbtn-soft" id="demoSnooze">Snooze 5 min</button>
-              </div>
-              <svg class="bubble-tail" viewBox="0 0 40 18" aria-hidden="true"><path d="M0 0h40c-8 0-13 4-17 13-1.3 3-4.7 3-6 0C13 4 8 0 0 0z"/></svg>
+      <!-- the visitor's "screen", where Remi does its thing -->
+      <div class="screen-wrap">
+        <div class="screen" id="screen" role="img" aria-label="Animated example: Remi pops up on a computer screen when it's time for Asr">
+          <div class="menubar">
+            <span class="mb-dots"><i></i><i></i><i></i></span>
+            <span class="mb-title">Quarterly report.docx</span>
+            <span class="mb-clock px" id="scrClock">3:44 PM</span>
+          </div>
+          <div class="doc" aria-hidden="true">
+            <div class="doc-h"></div>
+            <div class="doc-l w90"></div><div class="doc-l w75"></div><div class="doc-l w82"></div>
+            <div class="doc-chart"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:66%"></i><i style="--h:92%"></i></div>
+            <div class="doc-l w88"></div><div class="doc-l typing" id="typing"></div>
+          </div>
+          <div class="pop scr-pop" id="scrPop">
+            <div class="pop-head"><span class="tile" id="scrIcon" data-icon="asr"></span><span id="scrLabel">Asr</span><span class="pop-time" id="scrTime">3:45 PM</span></div>
+            <div class="pop-title" id="scrTitle">It’s time for Asr</div>
+            <div class="pop-msg" id="scrMsg">Take a short break and pray.</div>
+            <div class="pop-actions" id="scrActions">
+              <button class="pbtn pbtn-ink" type="button" id="scrMain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg><span>Prayed</span></button>
+              <button class="pbtn pbtn-soft" type="button" id="scrSnooze">Snooze 5 min</button>
             </div>
-            <div class="demo-pet" id="demoPet" data-pet="cat" data-mood="wave"></div>
-            <div class="toast-note" id="demoToast">
-              <div class="tn-pet" data-pet="bunny" data-mood="wave"></div>
-              <div class="tn-text"><div class="tn-label">Reminder <span>now</span></div><div class="tn-title">Drink water</div><div class="tn-sub">Every 1 hr</div></div>
-              <button class="pbtn pbtn-ink pbtn-sm" id="demoDone">Done</button>
+            <svg class="pop-tail" viewBox="0 0 40 18" aria-hidden="true"><path d="M0 0h40c-8 0-13 4-17 13-1.3 3-4.7 3-6 0C13 4 8 0 0 0z"/></svg>
+          </div>
+          <div class="scr-pet" id="scrPet" data-pet="cat" data-mood="wave"></div>
+          <svg class="cursor" id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.5 1.6L9.4 19z" fill="#141414" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <div class="confetti" id="scrConfetti" aria-hidden="true"></div>
+        </div>
+        <p class="screen-note">Go on, press the buttons.</p>
+      </div>
+    </section>
+
+    <!-- ============ 2. the "then" story, revealed as you scroll ============ -->
+    <section class="then" aria-label="Why Remi">
+      <p class="then-text" id="thenText">You meant to pray Asr on time. Then one more email. Then one more video. Then one more “five minutes”. Then the sun was already setting.</p>
+      <p class="then-punch">Remi shows up <em>before</em> the “then”.</p>
+    </section>
+
+    <!-- ============ 3. a day with Remi (sticky, scroll-driven) ============ -->
+    <section class="day" id="day" aria-labelledby="day-h">
+      <div class="day-sticky">
+        <div class="sky" id="sky" aria-hidden="true">
+          <div class="stars" id="stars"></div>
+          <div class="sun" id="sun"></div>
+          <div class="hills"><i></i><i></i></div>
+        </div>
+        <div class="day-ui">
+          <div class="day-top">
+            <h2 id="day-h" class="day-h">A day with Remi</h2>
+            <div class="big-clock px" id="dayClock" aria-hidden="true">5:00 AM</div>
+          </div>
+          <div class="day-stage">
+            <div class="pop day-pop" id="dayPop" aria-live="polite">
+              <div class="pop-head"><span class="tile" id="dayIcon" data-icon="fajr"></span><span id="dayLabel">Fajr</span><span class="pop-time" id="dayTime">5:12 AM</span></div>
+              <div class="pop-title" id="dayTitle">It’s time for Fajr</div>
+              <div class="pop-msg" id="dayMsg">Prayer is better than sleep.</div>
+              <svg class="pop-tail" viewBox="0 0 40 18" aria-hidden="true"><path d="M0 0h40c-8 0-13 4-17 13-1.3 3-4.7 3-6 0C13 4 8 0 0 0z"/></svg>
             </div>
+            <div class="day-pet" id="dayPet" data-pet="cat" data-mood="wave"></div>
+          </div>
+          <ol class="day-list" id="dayList" aria-label="Today's reminders"></ol>
+          <div class="day-score" id="dayScore">
+            <span><b class="px" id="scPray">0</b>/5 prayers on time</span>
+            <span><b class="px" id="scWater">0</b> glasses of water</span>
+            <span><b class="px" id="scEyes">0</b> eye breaks</span>
           </div>
         </div>
-        <div class="confetti" id="confetti" aria-hidden="true"></div>
-        <p class="stage-hint">Try it — press <b>Prayed</b></p>
+        <div class="day-end" id="dayEnd" aria-hidden="true">
+          <p>A whole day, done right.<br><span>And you didn’t have to remember any of it.</span></p>
+        </div>
       </div>
     </section>
 
-    <!-- TRUST ROW -->
-    <section class="trust reveal" aria-label="Highlights">
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6.5v5c0 4.5 3 7.6 7 9 4-1.4 7-4.5 7-9v-5z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Private by design</div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5a11 11 0 0 1 15 0M7.5 12.5a6.5 6.5 0 0 1 9 0"/><circle cx="12" cy="16" r="1.2"/><path d="M4 4l16 16"/></svg>Works offline</div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg>Light &amp; dark</div>
-      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Free, no ads</div>
+    <!-- ============ 4. adopt a pet ============ -->
+    <section class="adopt" id="adopt" aria-labelledby="adopt-h">
+      <div class="glow g3" aria-hidden="true"></div>
+      <h2 id="adopt-h" class="h2">Who’s coming home with you?</h2>
+      <p class="sub">Five pixel pets, seven moods each. Pick one, and it follows you around this page.</p>
+      <div class="adopt-stage">
+        <div class="adopt-hero">
+          <div class="say" id="adoptSay" aria-live="polite">I’ll wave at you until you get up. Then I’ll be very proud.</div>
+          <div class="adopt-pet" id="adoptPet" data-pet="cat" data-mood="wave"></div>
+          <p class="adopt-name"><b id="adoptName">Mishu</b><span id="adoptType" class="px">the cat</span></p>
+        </div>
+        <div class="adopt-side">
+          <div class="pick" role="radiogroup" aria-label="Choose a pet" id="pick"></div>
+          <p class="moods-h px" id="moodsH">Mishu’s moods</p>
+          <ul class="moods" id="moods" aria-labelledby="moodsH"></ul>
+        </div>
+      </div>
     </section>
 
-    <!-- FEATURES -->
-    <section class="section" id="features">
-      <div class="section-head reveal">
-        <div class="eyebrow">Features</div>
-        <h2>Small reminders.<br><span class="grad">Big difference.</span></h2>
-        <p>Everything you need to keep your day on track, wrapped in a pet you'll actually like seeing.</p>
+    <!-- ============ 5. strict mode: try to ignore it ============ -->
+    <section class="strict" aria-labelledby="strict-h">
+      <div class="strict-copy">
+        <h2 id="strict-h" class="h2">Try to ignore it.<br><span class="soft">We dare you.</span></h2>
+        <p class="sub">With strict mode on, your pet stays until you’ve prayed. Close it, skip it, it doesn’t care. It’s off by default, for the days you need a push.</p>
+        <p class="strict-tip px">Try the ×. Then try Prayed.</p>
       </div>
-
-      <div class="bento">
-        <article class="card c-prayer reveal">
-          <div class="card-text">
-            <h3>Prayer times, on time</h3>
-            <p>Fajr to Isha, plus Duha and Jummah. Set the times for your mosque, and your pet shows up the moment a prayer begins.</p>
+      <div class="strict-demo">
+        <div class="pop strict-pop" id="stPop">
+          <button class="pop-x" type="button" id="stX" aria-label="Close the pop-up">×</button>
+          <div class="pop-head"><span class="tile" data-icon="isha"></span>Isha<span class="pop-time">6:50 PM</span></div>
+          <div class="pop-title" id="stTitle" aria-live="polite">It’s time for Isha</div>
+          <div class="pop-msg" id="stMsg">I’ll wait right here.</div>
+          <div class="pop-actions">
+            <button class="pbtn pbtn-ink" type="button" id="stPrayed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>Prayed</button>
+            <button class="pbtn pbtn-soft" type="button" id="stSkip">Skip</button>
           </div>
-          <ul class="mini-list" aria-label="Example prayer list">
-            <li><span class="mi" data-icon="fajr"></span>Fajr<span class="t">5:15 AM</span><b class="ok">Prayed</b></li>
-            <li><span class="mi" data-icon="zuhr"></span>Zuhr<span class="t">1:15 PM</span><b class="ok">Prayed</b></li>
-            <li class="now"><span class="mi" data-icon="asr"></span>Asr<span class="t">3:45 PM</span><b>Mark</b></li>
-            <li><span class="mi" data-icon="maghrib"></span>Maghrib<span class="t">5:15 PM</span><b class="soon">Upcoming</b></li>
-            <li><span class="mi" data-icon="isha"></span>Isha<span class="t">6:45 PM</span><b class="soon">Upcoming</b></li>
+          <button class="hold" type="button" id="stHold" hidden><span class="hold-fill" id="stHoldFill"></span><span class="hold-label">Hold for 3 seconds to escape</span></button>
+          <p class="lock"><span class="lock-i" data-icon="shield"></span>Locked until “Prayed” · hold Esc to escape</p>
+          <svg class="pop-tail" viewBox="0 0 40 18" aria-hidden="true"><path d="M0 0h40c-8 0-13 4-17 13-1.3 3-4.7 3-6 0C13 4 8 0 0 0z"/></svg>
+        </div>
+        <div class="st-pet" id="stPet" data-pet="cat" data-pet-chosen data-mood="wave"></div>
+        <div class="confetti" id="stConfetti" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ 6. the little things ============ -->
+    <section class="things" aria-labelledby="things-h">
+      <h2 id="things-h" class="h2">The little things, done well.</h2>
+      <div class="bento">
+        <article class="card c-sound">
+          <div class="sound-row">
+            <button class="play" type="button" id="playSound" aria-label="Play Remi's chime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+            <div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <h3>A chime, not an alarm</h3>
+          <p>A soft marimba sound when your pet arrives. Turn it off any time.</p>
+        </article>
+        <article class="card c-timer">
+          <div class="ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="r-bg" cx="22" cy="22" r="19"/><circle class="r-fg" id="ringFg" cx="22" cy="22" r="19"/></svg><span id="ringNum" class="px">20</span></div>
+          <h3>Break timer</h3>
+          <p>Your pet counts down a 20-second eye break with you.</p>
+        </article>
+        <article class="card c-quiet">
+          <div class="tray" aria-hidden="true"><span class="tray-icons"><i></i><i></i></span><span class="tray-pet" data-pet="cat" data-pet-chosen data-mood="sleepy"></span><span class="px tray-time">3:44 PM</span></div>
+          <h3>Quiet until it’s time</h3>
+          <p>Lives in your tray or menu bar. Out of the way, never forgotten.</p>
+        </article>
+        <article class="card c-theme">
+          <div class="theme-top">
+            <div><h3>Light or dark</h3><p>Light by default. Dark is one switch away.</p></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" id="themeSwitch" aria-label="Show the app in dark mode"><span></span></button>
+          </div>
+          <div class="theme-shot">
+            <img src="assets/app-light.webp?v=2" alt="The Remi app in light mode, showing today's prayers" width="1590" height="1005" loading="lazy" class="on" data-theme-img="light">
+            <img src="assets/app-dark.webp?v=2" alt="The Remi app in dark mode" width="1590" height="1005" loading="lazy" data-theme-img="dark">
+          </div>
+        </article>
+        <article class="card c-any">
+          <h3>Reminders for anything</h3>
+          <ul class="any" aria-label="Example reminders">
+            <li><i data-icon="drop"></i>Drink water<span class="px">every 1 hr</span></li>
+            <li><i data-icon="eye"></i>Look away<span class="px">every 20 min</span></li>
+            <li><i data-icon="pill"></i>Take medicine<span class="px">10:00 PM</span></li>
+            <li><i data-icon="walk"></i>Short walk<span class="px">every 1 hr</span></li>
           </ul>
         </article>
-
-        <article class="card c-custom reveal">
-          <h3>Reminders for anything</h3>
-          <p>Drink water every hour, rest your eyes every 20 minutes, take your medicine at 10 PM.</p>
-          <div class="pills">
-            <span><i data-icon="drop"></i>Drink water · every 1 hr</span>
-            <span><i data-icon="eye"></i>Look away · every 20 min</span>
-            <span><i data-icon="pill"></i>Take medicine · 10:00 PM</span>
-            <span><i data-icon="walk"></i>Take a short walk · every 1 hr</span>
-          </div>
-        </article>
-
-        <article class="card c-timer reveal">
-          <div class="ring" id="ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="r-bg" cx="22" cy="22" r="19"/><circle class="r-fg" id="ringFg" cx="22" cy="22" r="19"/></svg><span id="ringNum">20</span></div>
-          <h3>Break timer</h3>
-          <p>Press Start and your pet counts down a 20-second eye break with you.</p>
-        </article>
-
-        <article class="card c-strict reveal">
-          <span class="big-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
-          <h3>Strict mode</h3>
-          <p>For the days you need a push: the pet stays until you've prayed. Hold Esc in an emergency.</p>
-        </article>
-
-        <article class="card c-sound reveal">
-          <button class="play" id="playSound" aria-label="Play the chime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
-          <h3>Soft sounds</h3>
-          <p>A gentle marimba chime instead of a loud alarm. Turn it off any time.</p>
-        </article>
-
-        <article class="card c-private reveal">
-          <span class="big-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6.5v5c0 4.5 3 7.6 7 9 4-1.4 7-4.5 7-9v-5z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
-          <h3>Nothing leaves your computer</h3>
-          <p>No account, no tracking, no ads. Your times and history stay on your device.</p>
+        <article class="card c-prayers">
+          <h3>Every prayer, plus Duha and Jummah</h3>
+          <p>Set the times your mosque uses. Remi takes it from there.</p>
+          <div class="prayer-row px" aria-hidden="true"><span>Fajr</span><span>Duha</span><span>Zuhr</span><span>Asr</span><span>Maghrib</span><span>Isha</span><span>Jummah</span></div>
         </article>
       </div>
     </section>
 
-    <!-- SHOWCASE -->
-    <section class="section showcase" id="showcase">
-      <div class="section-head reveal">
-        <div class="eyebrow">Designed with care</div>
-        <h2>Clean by day.<br><span class="grad">Calm by night.</span></h2>
-        <div class="seg" role="tablist" aria-label="Theme preview">
-          <span class="seg-thumb"></span>
-          <button role="tab" aria-selected="true" data-shot="light">Light</button>
-          <button role="tab" aria-selected="false" data-shot="dark">Dark</button>
-        </div>
+    <!-- ============ 7. promises ============ -->
+    <section class="promise" aria-label="Our promises">
+      <p class="pr-line"><span>Free.</span> Forever.</p>
+      <p class="pr-line"><span>No ads.</span> Ever.</p>
+      <p class="pr-line"><span>No account.</span> No tracking.</p>
+      <p class="pr-line"><span>Works offline.</span> Your data stays yours.</p>
+    </section>
+
+    <!-- ============ 8. download ============ -->
+    <section class="download" id="download" aria-labelledby="dl-h">
+      <div class="glow g4" aria-hidden="true"></div>
+      <div class="dl-pet-wrap">
+        <div class="say say-big" id="dlSay">Take me home?</div>
+        <div class="dl-pet" id="dlPet" data-pet="cat" data-pet-chosen data-mood="wave"></div>
       </div>
-      <div class="shot reveal">
-        <img src="assets/app-light.webp?v=2" alt="The Remi app in light mode, showing today's prayers" class="shot-img on" data-shot-img="light" width="1590" height="1005" loading="lazy">
-        <img src="assets/app-dark.webp?v=2" alt="The Remi app in dark mode" class="shot-img" data-shot-img="dark" width="1590" height="1005" loading="lazy">
+      <h2 id="dl-h" class="h-dl"><span id="dlName">Mishu</span> is ready<br>when you are.</h2>
+      <div class="cta cta-center">
+        <a class="btn btn-ink btn-xl" data-dl="win"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Download for Windows</a>
+        <a class="btn btn-line btn-xl" data-dl="mac"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.8-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.4-.9-2.4-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Download for Mac</a>
+      </div>
+      <p class="fine">Windows 10 &amp; 11 (64-bit) · macOS 11+ (Apple silicon &amp; Intel) · v<span data-version>1.0.1</span> · <a href="#" data-releases>Release notes</a></p>
+      <a class="store" id="storeLink" hidden>Get it from the Microsoft Store</a>
+      <div class="phone-only send">
+        <p>You’re on a phone. Remi runs on Windows and Mac, so send this page to your computer.</p>
+        <button class="btn btn-ink btn-sm" type="button" data-share>Send to my computer</button>
       </div>
     </section>
 
-    <!-- PETS -->
-    <section class="section" id="pets">
-      <div class="section-head reveal">
-        <div class="eyebrow">Meet the pets</div>
-        <h2>Pick your <span class="grad">buddy.</span></h2>
-        <p>Five hand-drawn pixel friends, each with seven moods. Tap one to say hi.</p>
-      </div>
-      <div class="pets">
-        <div class="pet-card reveal"><div class="pc-pet" data-pet="cat" data-mood="normal"></div><b>Mishu</b><span>A little cheeky, a lot of love</span></div>
-        <div class="pet-card reveal"><div class="pc-pet" data-pet="bunny" data-mood="normal"></div><b>Tultul</b><span>Soft as cotton, loves to hop</span></div>
-        <div class="pet-card reveal"><div class="pc-pet" data-pet="bird" data-mood="normal"></div><b>Tuntuni</b><span>Tiny, with a big voice</span></div>
-        <div class="pet-card reveal"><div class="pc-pet" data-pet="panda" data-mood="normal"></div><b>Pucchu</b><span>Lazy, but never late for prayer</span></div>
-        <div class="pet-card reveal"><div class="pc-pet" data-pet="cloud" data-mood="normal"></div><b>Meghla</b><span>Rains a little when sad</span></div>
-      </div>
-    </section>
-
-    <!-- STEPS -->
-    <section class="section steps-wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow">How it works</div>
-        <h2>Up and running <span class="grad">in a minute.</span></h2>
-      </div>
-      <ol class="steps">
-        <li class="reveal"><span class="n">1</span><h3>Download</h3><p>Install Remi on Windows or Mac. It lives quietly in your tray or menu bar.</p></li>
-        <li class="reveal"><span class="n">2</span><h3>Set your times</h3><p>Enter your mosque's prayer times and add any reminders you like.</p></li>
-        <li class="reveal"><span class="n">3</span><h3>Get on with your day</h3><p>When it's time, your pet pops up. Press Prayed or Done, and it cheers for you.</p></li>
-      </ol>
-    </section>
-
-    <!-- DOWNLOAD -->
-    <section class="section download" id="download">
-      <div class="dl-card reveal">
-        <div class="dl-pet" data-pet="cat" data-mood="celebrate"></div>
-        <h2>Get Remi. <span class="grad">It's free.</span></h2>
-        <p>Pick your computer. No account, no ads, nothing to set up online.</p>
-        <div class="dl-grid">
-          <a class="dl-opt" data-dl="win" href="#download">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>
-            <b>Windows</b><span>Windows 10 &amp; 11 · 64-bit</span><em>Download .exe</em>
-          </a>
-          <a class="dl-opt" data-dl="mac" href="#download">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.8-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.4-.9-2.4-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>
-            <b>Mac</b><span>macOS 11 or newer · Apple silicon &amp; Intel</span><em>Download .dmg</em>
-          </a>
-        </div>
-        <a class="store" id="storeLink" href="#download" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>
-          <span><small>Get it from</small>Microsoft Store</span>
-        </a>
-        <p class="fine">Version <span data-version>1.0.0</span> · <a href="#" data-releases>All releases &amp; notes</a></p>
-      </div>
-    </section>
-
-    <!-- SUPPORT -->
-    <section class="section support" id="support">
-      <div class="support-card reveal">
-        <div class="sp-pet" data-pet="bunny" data-mood="happy"></div>
-        <div>
-          <h2>Keep Remi free for everyone</h2>
-          <p>Remi has no ads and never will. If it helps you, a small tip helps bring new pets, new features and a better Remi.</p>
-          <a class="btn btn-ink" href="https://www.supportkori.com/ferdushasan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff375f" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Support on Support Kori</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section faq" id="faq">
-      <div class="section-head reveal">
-        <div class="eyebrow">FAQ</div>
-        <h2>Questions, <span class="grad">answered.</span></h2>
-      </div>
+    <!-- ============ 9. FAQ ============ -->
+    <section class="faq" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h" class="h2">Questions</h2>
       <div class="faq-list">
-        <details class="reveal"><summary>Is Remi really free?</summary><p>Yes. Remi is free with no ads, no subscription and no account. If you'd like to help, you can leave a tip on Support Kori.</p></details>
-        <details class="reveal"><summary>Windows says "Windows protected your PC". Is it safe?</summary><p>Windows shows this for new apps that aren't widely downloaded yet. Click <b>More info</b>, then <b>Run anyway</b>. Remi will also be on the Microsoft Store, where installing needs no extra step.</p></details>
-        <details class="reveal"><summary>My Mac says Remi can't be opened.</summary><p>Remi isn't from the Mac App Store yet, so macOS asks first. Open the <b>Applications</b> folder, right-click Remi and choose <b>Open</b>, then click <b>Open</b> again. If that doesn't show, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. You only need to do this once.</p></details>
-        <details class="reveal"><summary>Does it work for things other than prayers?</summary><p>Absolutely. Add reminders for water, eye breaks, medicine, a short walk or anything else, either at a set time or every few minutes. You can even turn prayer reminders off.</p></details>
-        <details class="reveal"><summary>Does Remi need the internet?</summary><p>No. Everything works offline. Remi only goes online to check whether a new version is out.</p></details>
-        <details class="reveal"><summary>Where is my data kept?</summary><p>Only on your computer. Remi doesn't collect, send or sell anything. See the <a href="privacy.html">privacy policy</a>.</p></details>
+        <details><summary>Is Remi really free?</summary><p>Yes. Remi is free with no ads, no subscription and no account. If you’d like to help, you can leave a tip on <a href="https://www.supportkori.com/ferdushasan" target="_blank" rel="noopener">Support Kori</a>.</p></details>
+        <details><summary>Windows says “Windows protected your PC”. Is it safe?</summary><p>Windows shows this for new apps that aren’t widely downloaded yet. Click <b>More info</b>, then <b>Run anyway</b>. Remi will also be on the Microsoft Store, where installing needs no extra step.</p></details>
+        <details><summary>My Mac says Remi can’t be opened.</summary><p>Remi isn’t from the Mac App Store yet, so macOS asks first. Open the <b>Applications</b> folder, right-click Remi and choose <b>Open</b>, then click <b>Open</b> again. If that doesn’t show, go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. You only need to do this once.</p></details>
+        <details><summary>Does it work for things other than prayers?</summary><p>Yes. Add reminders for water, eye breaks, medicine, a short walk or anything else, at a set time or every few minutes. You can even turn prayer reminders off.</p></details>
+        <details><summary>Does Remi need the internet?</summary><p>No. Everything works offline. Remi only goes online to check whether a new version is out.</p></details>
+        <details><summary>Where is my data kept?</summary><p>Only on your computer. Remi doesn’t collect, send or sell anything. See the <a href="privacy.html">privacy policy</a>.</p></details>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="f-brand"><span class="brand-pet" data-pet="cat" data-mood="sleepy"></span><span>Remi</span></div>
-    <p>Made with care in Bangladesh · © <span id="year">2026</span> Remi</p>
+    <span class="logo"><span class="logo-pet" data-pet="cat" data-pet-chosen data-mood="sleepy"></span>Remi</span>
+    <p>Made with care in Bangladesh · © <span id="year">2026</span></p>
     <nav aria-label="Footer">
       <a href="privacy.html">Privacy</a>
       <a href="#" data-repo>GitHub</a>
-      <a href="https://www.supportkori.com/ferdushasan" target="_blank" rel="noopener">Support</a>
+      <a href="https://www.supportkori.com/ferdushasan" target="_blank" rel="noopener">Leave a tip</a>
     </nav>
   </footer>
 
+  <!-- a real reminder, for you, right on this page -->
+  <aside class="live" id="live" aria-label="Remi reminder" hidden>
+    <div class="live-pet" id="livePet" data-pet="cat" data-pet-chosen data-mood="wave"></div>
+    <div class="live-body">
+      <p class="live-label px">Remi · now</p>
+      <p class="live-title" id="liveTitle" aria-live="polite">Quick eye break?</p>
+      <p class="live-msg" id="liveMsg">You’ve been reading for a while. Look at something far away for 20 seconds.</p>
+      <div class="live-actions" id="liveActions">
+        <button class="pbtn pbtn-ink pbtn-sm" type="button" id="liveStart">Start · 20 sec</button>
+        <button class="pbtn pbtn-soft pbtn-sm" type="button" id="liveLater">Later</button>
+      </div>
+      <p class="live-foot">This is exactly how Remi works on your computer.</p>
+    </div>
+    <button class="live-x" type="button" id="liveX" aria-label="Close">×</button>
+  </aside>
+
+  <!-- leaving already? -->
+  <div class="bye" id="bye" hidden>
+    <div class="bye-card" role="dialog" aria-modal="true" aria-labelledby="bye-h">
+      <div class="bye-pet" id="byePet" data-pet="cat" data-pet-chosen data-mood="sad"></div>
+      <h2 id="bye-h">Leaving without me?</h2>
+      <p id="byeMsg">I’d remind you of every prayer. For free. I don’t even eat much.</p>
+      <div class="bye-actions">
+        <a class="btn btn-ink" data-dl="win" id="byeDl">Take me home</a>
+        <button class="btn btn-line" type="button" id="byeNo">Maybe later</button>
+      </div>
+    </div>
+  </div>
+
   <script src="vendor/pets.js"></script>
   <script src="vendor/sfx.js"></script>
-  <script src="main.js?v=7"></script>
+  <script src="main.js?v=10"></script>
 </body>
 </html>
