@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/pets.css">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -244,8 +244,7 @@
         <a class="btn btn-ink btn-xl" data-dl="win"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Download for Windows</a>
         <a class="btn btn-line btn-xl" data-dl="mac"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.8-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.4-.9-2.4-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Download for Mac</a>
       </div>
-      <p class="fine">Windows 10 &amp; 11 (64-bit) · macOS 11+ (Apple silicon &amp; Intel) · v<span data-version>1.0.1</span> · <a href="#" data-releases>Release notes</a></p>
-      <a class="store" id="storeLink" hidden>Get it from the Microsoft Store</a>
+      <p class="fine">Windows 10 &amp; 11, from the Microsoft Store · macOS 11+ (Apple silicon &amp; Intel) · v<span data-version>1.0.1</span> · <a href="#" data-releases>Release notes</a></p>
       <div class="phone-only send">
         <p>You’re on a phone. Remi runs on Windows and Mac, so send this page to your computer.</p>
         <button class="btn btn-ink btn-sm" type="button" data-share>Send to my computer</button>
@@ -257,7 +256,7 @@
       <h2 id="faq-h" class="h2">Questions</h2>
       <div class="faq-list">
         <details><summary>Is Remi really free?</summary><p>Yes. Remi is free with no ads, no subscription and no account. If you’d like to help, you can leave a tip on <a href="https://www.supportkori.com/ferdushasan" target="_blank" rel="noopener">Support Kori</a>.</p></details>
-        <details><summary>Windows says “Windows protected your PC”. Is it safe?</summary><p>Windows shows this for new apps that aren’t widely downloaded yet. Click <b>More info</b>, then <b>Run anyway</b>. Remi will also be on the Microsoft Store, where installing needs no extra step.</p></details>
+        <details><summary>Is it safe to install on Windows?</summary><p>Yes. Remi for Windows comes from the <a href="https://apps.microsoft.com/detail/9N2Z539SGPGM" target="_blank" rel="noopener">Microsoft Store</a>, and Microsoft checks every app before it goes live there. Already installed Remi from this site before? It keeps working and updating by itself, so you don’t need to install it again.</p></details>
         <details><summary>My Mac says Remi can’t be opened.</summary><p>Remi isn’t from the Mac App Store yet, so macOS asks once. Open Remi from <b>Applications</b>, and when macOS says it can’t verify it, click <b>Done</b>. Then go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. On macOS 14 or older you can also right-click Remi and choose <b>Open</b>. You only need to do this once.</p></details>
         <details><summary>Does it work for things other than prayers?</summary><p>Yes. Add reminders for water, eye breaks, medicine, a short walk or anything else, at a set time or every few minutes. You can even turn prayer reminders off.</p></details>
         <details><summary>Does Remi need the internet?</summary><p>No. Everything works offline. Remi only goes online to check whether a new version is out.</p></details>
@@ -299,21 +298,14 @@
       <div class="dlm-top">
         <div class="dlm-pet" id="dlmPet" data-pet="cat" data-pet-chosen data-mood="celebrate"></div>
         <h2 id="dlmH">Yay! Mishu is coming home!</h2>
-        <p class="dlm-sub" id="dlmSub">Your download has started.</p>
+        <p class="dlm-sub" id="dlmSub">Remi is waiting for you in the Microsoft Store.</p>
       </div>
 
       <!-- Windows -->
       <div class="dlm-body" id="dlmWin" hidden>
         <ol class="win-steps">
-          <li><span class="n px">1</span><div><b>Open Remi-Setup.exe</b><p>It’s in your Downloads folder.</p></div></li>
-          <li><span class="n px">2</span><div><b>See a blue “Windows protected your PC” box?</b><p>That’s normal for new apps. Click <b>More info</b>, then <b>Run anyway</b>.</p>
-            <div class="smart" aria-hidden="true">
-              <p class="smart-h">Windows protected your PC</p>
-              <p class="smart-t">Microsoft Defender SmartScreen prevented an unrecognised app from starting.</p>
-              <span class="smart-more">More info</span>
-              <div class="smart-foot"><span class="smart-run">Run anyway</span><span class="smart-no">Don’t run</span></div>
-            </div></div></li>
-          <li><span class="n px">3</span><div><b>That’s it</b><p>Remi opens and moves into your tray. Your pet will say hello.</p></div></li>
+          <li><span class="n px">1</span><div><b>Click Download on the Store page</b><p>It just opened in a new tab. If you see a small installer in your Downloads, open it.</p></div></li>
+          <li><span class="n px">2</span><div><b>That’s it</b><p>Remi opens and moves into your tray. Your pet will say hello.</p></div></li>
         </ol>
         <button class="btn btn-ink dlm-done" type="button" data-dlm-close>Got it</button>
       </div>
@@ -369,7 +361,7 @@
       </div>
 
       <div class="confetti" id="dlmConfetti" aria-hidden="true"></div>
-      <p class="dlm-again">Download didn’t start? <a id="dlmAgain" data-dl="win" data-quiet>Try again</a></p>
+      <p class="dlm-again"><span id="dlmAgainQ">Store didn’t open?</span> <a id="dlmAgain" data-dl="win" data-quiet>Try again</a></p>
     </div>
   </div>
 
@@ -388,6 +380,6 @@
 
   <script src="vendor/pets.js"></script>
   <script src="vendor/sfx.js"></script>
-  <script src="main.js?v=11"></script>
+  <script src="main.js?v=12"></script>
 </body>
 </html>

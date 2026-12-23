@@ -3,10 +3,10 @@
   // ---- settings ----
   const REPO = 'hasansbmc903-creator/remi'; // GitHub "owner/name" where releases are published
   const VERSION = '1.0.1'; // shown until GitHub says which version is newest
-  const STORE_URL = ''; // Microsoft Store link, once the app is listed
+  const STORE_URL = 'https://apps.microsoft.com/detail/9N2Z539SGPGM'; // Windows downloads go here
 
   const latest = `https://github.com/${REPO}/releases/latest/download/`;
-  const LINKS = { win: `${latest}Remi-Setup.exe`, mac: `${latest}Remi.dmg`, releases: `https://github.com/${REPO}/releases`, repo: `https://github.com/${REPO}` };
+  const LINKS = { win: STORE_URL, mac: `${latest}Remi.dmg`, releases: `https://github.com/${REPO}/releases`, repo: `https://github.com/${REPO}` };
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -36,8 +36,15 @@
     $('.hero [data-dl="win"]').lastChild.textContent = 'Windows';
     $('#byeDl').dataset.dl = 'mac';
   }
+  // the Store opens in its own tab, so this page (and the happy pet) stays open
+  function setLink(a, os) {
+    a.dataset.dl = os;
+    a.href = LINKS[os];
+    if (os === 'win') { a.target = '_blank'; a.rel = 'noopener'; }
+    else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+  }
   $$('[data-dl]').forEach((a) => {
-    a.href = LINKS[a.dataset.dl];
+    setLink(a, a.dataset.dl);
     a.addEventListener('click', () => {
       if (a.hasAttribute('data-quiet')) return;
       downloaded(a.dataset.dl);
@@ -45,11 +52,6 @@
   });
   $$('[data-releases]').forEach((a) => (a.href = LINKS.releases));
   $$('[data-repo]').forEach((a) => (a.href = LINKS.repo));
-  if (STORE_URL) {
-    const s = $('#storeLink');
-    s.href = STORE_URL;
-    s.hidden = false;
-  }
   $$('[data-version]').forEach((el) => (el.textContent = VERSION));
   fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
     .then((r) => (r.ok ? r.json() : null))
@@ -608,11 +610,10 @@
     dlm.classList.toggle('mac', os === 'mac');
     $('#dlmWin').hidden = os === 'mac';
     $('#dlmMac').hidden = os !== 'mac';
-    const again = $('#dlmAgain');
-    again.dataset.dl = os;
-    again.href = LINKS[os];
+    setLink($('#dlmAgain'), os);
+    $('#dlmAgainQ').textContent = os === 'mac' ? 'Download didn’t start?' : 'Store didn’t open?';
     $('#dlmH').textContent = os === 'mac' ? `${chosen.name} is on the way!` : `Yay! ${chosen.name} is coming home!`;
-    $('#dlmSub').textContent = os === 'mac' ? 'Your download has started. Here’s how to open Remi the first time.' : 'Your download has started.';
+    $('#dlmSub').textContent = os === 'mac' ? 'Your download has started. Here’s how to open Remi the first time.' : 'Remi is waiting for you in the Microsoft Store.';
     dlm.hidden = false;
     draw(dlmPet, 'celebrate');
     setTimeout(() => draw(dlmPet, os === 'mac' ? 'happy' : 'wave'), 1800);
